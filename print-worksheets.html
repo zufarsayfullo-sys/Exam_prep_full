@@ -218,7 +218,7 @@ function normalizeQuestion(q) {
   let answer = q.correctAnswer ?? q.correct_answer ?? q.correct ?? q.answer ?? q.key ?? q.expected ?? q.acceptedAnswers?.[0] ?? "";
   if (typeof answer === "number" && options.length) answer = options[answer] ?? String(answer);
   if (typeof answer === "string" && /^[A-D]$/i.test(answer) && options.length) answer = options[answer.toUpperCase().charCodeAt(0)-65] || answer;
-  return {prompt, options, answer:String(answer), acceptedAnswers:Array.isArray(q.acceptedAnswers)?q.acceptedAnswers:[], type, opening, passageId, passage, passageTitle, transformation, source, before, after, reply:pick(q.reply,q.response,q.contextReply,q.context_reply), verb:pick(q.verb,q.baseVerb,q.base_verb)};
+  return {prompt, options, answer:String(answer), acceptedAnswers:Array.isArray(q.acceptedAnswers)?q.acceptedAnswers:[], type, opening, passageId, passage, passageTitle, transformation, source, before, after, reply:pick(q.reply,q.response,q.contextReply,q.context_reply), verb:pick(q.verb,q.baseVerb,q.base_verb), cue:pick(q.cue,q.hint,q.clue)};
 }
 function randomSample(array, count) {
   const copy = [...array];
@@ -242,6 +242,10 @@ function appendInlineSentence(parent, before, after, hint = "") {
   if (after) addElement("span",after,line);
   if (hint) addElement("span"," ("+hint+")",line,"verb-hint");
 }
+function usesVerbBox(q) {
+  // Fill-in-the-blank questions that give only a base verb (no cue) use a word bank box.
+  return q.type === "fill-blank" && !q.cue && !!q.verb && !q.transformation;
+}
 function renderQuestion(q, i, parent) {
   const wrap = addElement("div","",parent,"question");
   if (q.type === "reported-question") {
@@ -257,7 +261,8 @@ function renderQuestion(q, i, parent) {
     appendInlineSentence(wrap,q.before+ (q.before ? " " : ""),q.after ? " "+q.after : "");
   } else {
     addElement("strong",(i+1)+". "+q.prompt,wrap);
-    if (q.verb) addElement("span"," ("+q.verb+")",wrap,"verb-hint");
+    if (q.cue) addElement("span"," ("+q.cue+")",wrap,"verb-hint");
+    else if (q.verb && !usesVerbBox(q)) addElement("span"," ("+q.verb+")",wrap,"verb-hint");
     if (q.reply) addElement("div","Reply: "+q.reply,wrap,"context-reply");
     if (q.options.length) {
       const opts = addElement("div","",wrap,"options");
@@ -283,6 +288,20 @@ function renderWorksheet() {
     const box = addElement("div","",$("worksheetWordBank"),"word-bank");
     addElement("strong","Word bank",box);
     addElement("div",bankMeta.wordBank.join("  ·  "),box);
+  }
+  if (!bankMeta.wordBank?.length) {
+    const seen = new Set();
+    const verbs = selection.filter(usesVerbBox).map(q=>q.verb.trim()).filter(v=>{
+      const key = v.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    if (verbs.length) {
+      const box = addElement("div","",$("worksheetWordBank"),"word-bank");
+      addElement("strong","Word bank",box);
+      addElement("div",randomSample(verbs,verbs.length).join("  ·  "),box);
+    }
   }
   let previousPassage = null;
   let group = null;
