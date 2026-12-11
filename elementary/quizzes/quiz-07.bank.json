@@ -33,7 +33,9 @@
       "form": "past-simple",
       "prompt": "B: No, what ___ this time?",
       "cue": "happen",
-      "answer": "happened"
+      "answer": "has happened"
+      "alternatives": [
+        "'s happened"
     },
     {
       "id": "el-07-005",
@@ -99,7 +101,7 @@
       "type": "fill-blank",
       "form": "present-perfect",
       "prompt": "I ___ a horse.",
-      "cue": "ride",
+      "cue": "ride/never",
       "answer": "have never ridden",
       "alternatives": [
         "I've never ridden"
@@ -185,7 +187,7 @@
       "type": "fill-blank",
       "form": "present-perfect",
       "prompt": "I ___ to Japan.",
-      "cue": "be",
+      "cue": "be/never",
       "answer": "have never been",
       "alternatives": [
         "I've never been"
@@ -212,7 +214,7 @@
       "type": "fill-blank",
       "form": "present-perfect",
       "prompt": "We ___ the kitchen.",
-      "cue": "clean",
+      "cue": "clean/already",
       "answer": "have already cleaned"
     },
     {
@@ -255,7 +257,7 @@
       "type": "fill-blank",
       "form": "present-perfect",
       "prompt": "She ___ a plane.",
-      "cue": "fly",
+      "cue": "fly/never",
       "answer": "has never flown"
     },
     {
@@ -279,7 +281,7 @@
       "type": "fill-blank",
       "form": "present-perfect",
       "prompt": "My brother ___ home.",
-      "cue": "come",
+      "cue": "come/just",
       "answer": "has just come"
     },
     {
@@ -303,7 +305,7 @@
       "type": "fill-blank",
       "form": "present-perfect",
       "prompt": "We ___ this game before.",
-      "cue": "play",
+      "cue": "play/never",
       "answer": "have never played"
     },
     {
