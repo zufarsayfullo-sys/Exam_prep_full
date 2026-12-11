@@ -162,6 +162,21 @@ a {
 #teacher.active,#teacher.final{min-height:calc(100dvh - 90px)}body.board .wrap{max-width:1600px}body.board .brand{margin-bottom:10px}.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}.name-card{border:1px solid #e6e4f5;border-radius:16px;padding:20px;text-align:center;font-size:clamp(18px,2.5vw,30px);font-weight:750;overflow-wrap:anywhere;background:white}.name-card.done{background:#dcfce7;border-color:#86efac}.name-card.lock{background:#fee2e2;border-color:#fca5a5}.name-card button{display:block;margin:10px auto 0}.podium{display:flex;align-items:end;justify-content:center;gap:12px;margin:24px 0}.podium div{flex:1;max-width:230px;text-align:center;background:#f0eaff;border-radius:16px;padding:18px;overflow-wrap:anywhere}.podium div:first-child{background:#fef0b7}.final-score{font-size:24px;font-weight:800}.spark{position:fixed;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg);opacity:0}}#quiz{min-height:calc(100dvh - 100px)}#quiz .actions{margin-top:30px}#saveStatus{font-size:13px;color:#69718a}#teacher.active #waitingInfo,#teacher.final #waitingInfo{display:none}#teacher.active #start,#teacher.final #start,#teacher.final #end{display:none}#teacher.active .table-scroll{display:none}#teacher.final #names{display:none}#teacher:not(.active):not(.final) #names{display:none}#teacher.final #boardTitle{display:none}#teacher:not(.final) #finalSummary,#teacher:not(.final) #back{display:none}#teacher.final #count{display:none}
 .remove-player{color:#b91c1c!important;background:#fff1f2!important;min-height:40px;padding:6px 16px;font-size:22px} #teacher:not(.active):not(.final) td:last-child{text-align:right}
 .security{text-align:center}.security button{width:100%}
+
+.sentence-label{display:block;font-weight:650;margin:8px 0}
+.bank-label{display:block;font-size:13px;font-weight:700;color:#6d36d9;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.bank{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;align-items:center}
+.bank-done{color:#087e43;font-weight:700;font-size:16px}
+.slots{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px;padding:14px;background:#faf9ff;border:1px solid #e6e4f5;border-radius:16px}
+.slot{min-width:76px;min-height:56px;border:2px dashed #cfc6f2;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:background .12s,border-color .12s}
+.slot.filled{border-style:solid;border-color:transparent;min-width:0}
+.slot-num{color:#a79cd6;font-weight:700;pointer-events:none}
+.slot.over{background:#ece6ff;border-color:#7138e5}
+#prompt.over{background:#e4dcff;outline:3px solid #7138e5;outline-offset:-3px}
+.tile{background:#fff;border:2px solid #7138e5;color:#2b1a66;border-radius:12px;padding:10px 16px;font-weight:700;font-size:clamp(17px,4.5vw,20px);line-height:1.2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:48px;display:flex;align-items:center;box-shadow:0 3px 0 #d9ccff}
+.tile:focus-visible{outline:3px solid #7138e5;outline-offset:2px}
+.tile.lifted{opacity:.3}
+.tile.ghost{position:fixed;z-index:100;pointer-events:none;margin:0;cursor:grabbing;transform:scale(1.06) rotate(-2deg);box-shadow:0 12px 24px #2b1a6640}
 </style>
 </head>
 
@@ -223,16 +238,22 @@ a {
 
   <div class="question" id="prompt"></div>
 
-  <label for="answer">Your sentence</label>
+  <span class="sentence-label">Your sentence</span>
+
+  <div id="sentence" class="slots" aria-label="Sentence slots"></div>
 
   <input
     id="answer"
+    class="hidden"
     autocomplete="off"
     spellcheck="false"
-    placeholder="Write the complete sentence"
+    tabindex="-1"
+    aria-hidden="true"
   >
 
   <p class="muted">
+    Hold a word and drag it into the sentence. You can also
+    tap a word to place it, or tap a placed word to remove it.
     Use all the words. Capitalization and punctuation
     do not affect your score.
   </p>
@@ -1186,6 +1207,275 @@ $('end').onclick=()=>run(async()=>{await rpc('eps2_end',{p_code:code,p_token:tea
 $('back').onclick=()=>{sessionStorage.removeItem('eps2_teacher');try{window.Telegram?.WebApp?.exitFullscreen?.();}catch{}if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});location.href='../../teacher.html';};
 async function poll(force=false){if(!code||polling||(!force&&busy))return;polling=true;const epoch=bulkEpoch,wasPending=bulkPending||bulkSyncing;try{const d=await rpc('eps2_state',{p_code:code,p_token:teacherToken||null,p_player:playerId||null});if(teacherToken){teacherBoard(d);return;}if(!playerId)return;if(d.completed){if(!bulkFinal)bulkResult(d);return;}if(d.status==='completed'){bulkFinal=true;window.ExamGuard?.stop();show('waiting');notice('Session finished.');return;}if(d.status!=='active'||submitted)return;if(!bulkStarted){if(!window.ExamGuard){notice('Exam protection could not load. Reload the page.');return;}if(selected.length||d.exam_locked){if(!selected.length){selected=choose();answers={};index=0;}bulkStarted=true;bulkPending=!d.exam_locked;bulkBlock();bulkArm();void bulkSync();}else show('rules');return;}if(bulkPending){void bulkSync();return;}if(d.exam_locked){bulkBlock();return;}if(bulkLocked&&!wasPending&&epoch===bulkEpoch){bulkLocked=false;show('quiz');render();window.ExamGuard?.unlock();void bulkSave();}else if(bulkDirty)void bulkSave();}catch(e){if(playerId&&!teacherToken&&!bulkStarted&&/Invalid participant/i.test(e.message)){sessionStorage.removeItem('eps2_player');playerId='';code='';show('join');notice('You were removed. Please rejoin from the Student Board.');}else notice(e.message||String(e));}finally{polling=false;}}
 const originalSaveProgress=saveProgress;saveProgress=function(){originalSaveProgress();bulkSchedule();};
+
+/* ==============================
+   DRAG & DROP WORD ORDER
+   (the hidden #answer input still holds the
+   sentence string, so scoring, saving, locking
+   and review work exactly as before)
+================================ */
+
+const DND = { qid:"", tiles:[], slots:[] };
+
+function layoutKey() {
+  return "eps2_quiz04_layout_" + code + "_" + playerId;
+}
+
+function dndLocked() {
+  return submitted || bulkLocked || bulkFinal;
+}
+
+function buildDnD() {
+  const q = selected[index];
+  if (!q) return;
+
+  const parts = q.prompt.split("/").map(p => p.trim()).filter(Boolean);
+  const n = parts.length;
+
+  DND.qid = q.id;
+  DND.tiles = parts.map((text,i) => ({ id:i, text }));
+
+  const current = ($("answer").value || "").trim();
+  let slots = null;
+
+  // Restore exact positions (including gaps) if they match the saved answer.
+  const all = readStorage(layoutKey()) || {};
+  const saved = all[q.id];
+
+  if (
+    Array.isArray(saved) &&
+    saved.length === n &&
+    saved.every(v => v === null || (Number.isInteger(v) && v >= 0 && v < n))
+  ) {
+    const used = saved.filter(v => v !== null);
+    if (
+      new Set(used).size === used.length &&
+      used.map(v => parts[v]).join(" ") === current
+    ) {
+      slots = saved.slice();
+    }
+  }
+
+  // Otherwise rebuild from the saved answer text.
+  if (!slots) {
+    slots = Array(n).fill(null);
+    const usedIds = new Set();
+    let pos = 0;
+
+    for (const token of current.split(/\s+/).filter(Boolean)) {
+      const tile = DND.tiles.find(
+        t => !usedIds.has(t.id) && t.text === token
+      );
+      if (!tile || pos >= n) continue;
+      usedIds.add(tile.id);
+      slots[pos++] = tile.id;
+    }
+  }
+
+  DND.slots = slots;
+  paintDnD();
+}
+
+function makeTile(tile) {
+  const el = document.createElement("div");
+  el.className = "tile";
+  el.textContent = tile.text;
+  el.dataset.tile = tile.id;
+  el.tabIndex = 0;
+  el.setAttribute("role","button");
+  el.addEventListener("pointerdown",pressTile);
+  el.addEventListener("keydown",e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      tapTile(tile.id);
+    }
+  });
+  return el;
+}
+
+function paintDnD() {
+  const placed = new Set(DND.slots.filter(v => v !== null));
+
+  const label = document.createElement("span");
+  label.className = "bank-label";
+  label.textContent = "Word bank";
+
+  const bank = document.createElement("div");
+  bank.className = "bank";
+
+  DND.tiles.forEach(t => {
+    if (!placed.has(t.id)) bank.append(makeTile(t));
+  });
+
+  if (!bank.children.length) {
+    const done = document.createElement("span");
+    done.className = "bank-done";
+    done.textContent = "✓ All words used";
+    bank.append(done);
+  }
+
+  $("prompt").replaceChildren(label,bank);
+
+  const sentence = $("sentence");
+  sentence.replaceChildren();
+
+  DND.slots.forEach((tid,i) => {
+    const slot = document.createElement("div");
+    slot.className = "slot" + (tid === null ? "" : " filled");
+    slot.dataset.slot = i;
+
+    if (tid === null) {
+      const num = document.createElement("span");
+      num.className = "slot-num";
+      num.textContent = i + 1;
+      slot.append(num);
+    } else {
+      slot.append(makeTile(DND.tiles[tid]));
+    }
+
+    sentence.append(slot);
+  });
+}
+
+function commitDnD() {
+  const q = selected[index];
+  if (!q || q.id !== DND.qid) return;
+
+  const text = DND.slots
+    .filter(v => v !== null)
+    .map(v => DND.tiles[v].text)
+    .join(" ");
+
+  $("answer").value = text;
+
+  const all = readStorage(layoutKey()) || {};
+  all[q.id] = DND.slots.slice();
+  writeStorage(layoutKey(),all);
+
+  $("answer").dispatchEvent(new Event("input",{ bubbles:true }));
+
+  paintDnD();
+}
+
+function tapTile(tid) {
+  if (dndLocked()) return;
+
+  const from = DND.slots.indexOf(tid);
+
+  if (from >= 0) {
+    DND.slots[from] = null;
+  } else {
+    const empty = DND.slots.indexOf(null);
+    if (empty < 0) return;
+    DND.slots[empty] = tid;
+  }
+
+  commitDnD();
+}
+
+function dropTarget(x,y) {
+  const el = document.elementFromPoint(x,y);
+  if (!el) return null;
+  return el.closest(".slot") || el.closest("#prompt");
+}
+
+function clearOver() {
+  document.querySelectorAll(".over").forEach(
+    el => el.classList.remove("over")
+  );
+}
+
+function pressTile(e) {
+  if (dndLocked() || (e.pointerType === "mouse" && e.button !== 0)) return;
+
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+
+  const st = {
+    el,
+    tid:Number(el.dataset.tile),
+    sx:e.clientX,
+    sy:e.clientY,
+    dx:e.clientX - rect.left,
+    dy:e.clientY - rect.top,
+    w:rect.width,
+    dragging:false,
+    ghost:null
+  };
+
+  try { el.setPointerCapture(e.pointerId); } catch {}
+
+  el.onpointermove = ev => moveTile(ev,st);
+  el.onpointerup = ev => releaseTile(ev,st,true);
+  el.onpointercancel = ev => releaseTile(ev,st,false);
+
+  e.preventDefault();
+}
+
+function moveTile(e,st) {
+  if (!st.dragging) {
+    if (Math.hypot(e.clientX - st.sx,e.clientY - st.sy) < 6) return;
+
+    st.dragging = true;
+    st.ghost = st.el.cloneNode(true);
+    st.ghost.classList.add("ghost");
+    st.ghost.style.width = st.w + "px";
+    document.body.append(st.ghost);
+    st.el.classList.add("lifted");
+  }
+
+  st.ghost.style.left = (e.clientX - st.dx) + "px";
+  st.ghost.style.top = (e.clientY - st.dy) + "px";
+
+  clearOver();
+  const target = dropTarget(e.clientX,e.clientY);
+  if (target) target.classList.add("over");
+}
+
+function releaseTile(e,st,commit) {
+  st.el.onpointermove = st.el.onpointerup = st.el.onpointercancel = null;
+  try { st.el.releasePointerCapture(e.pointerId); } catch {}
+
+  const target = st.dragging && commit
+    ? dropTarget(e.clientX,e.clientY)
+    : null;
+
+  clearOver();
+  st.ghost?.remove();
+  st.el.classList.remove("lifted");
+
+  if (!commit) return;
+
+  if (!st.dragging) {
+    tapTile(st.tid);
+    return;
+  }
+
+  if (!target || dndLocked()) return;
+
+  const from = DND.slots.indexOf(st.tid);
+
+  if (target.classList.contains("slot")) {
+    const to = Number(target.dataset.slot);
+    if (from === to) return;
+
+    const displaced = DND.slots[to];
+    DND.slots[to] = st.tid;
+
+    // Dragged from another slot: swap. From the bank: displaced word returns to the bank.
+    if (from >= 0) DND.slots[from] = displaced;
+  } else if (from >= 0) {
+    DND.slots[from] = null;
+  }
+
+  commitDnD();
+}
+
+const originalRender = render;
+render = function() {
+  originalRender();
+  buildDnD();
+};
 
 initialize();
 
