@@ -158,6 +158,56 @@ a{color:#6832cb}
 #teacher.active,#teacher.final{min-height:calc(100dvh - 90px)}body.board .wrap{max-width:1600px}body.board .brand{margin-bottom:10px}.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}.name-card{border:1px solid #e6e4f5;border-radius:16px;padding:20px;text-align:center;font-size:clamp(18px,2.5vw,30px);font-weight:750;overflow-wrap:anywhere;background:white}.name-card.done{background:#dcfce7;border-color:#86efac}.name-card.lock{background:#fee2e2;border-color:#fca5a5}.name-card button{display:block;margin:10px auto 0}.podium{display:flex;align-items:end;justify-content:center;gap:12px;margin:24px 0}.podium div{flex:1;max-width:230px;text-align:center;background:#f0eaff;border-radius:16px;padding:18px;overflow-wrap:anywhere}.podium div:first-child{background:#fef0b7}.final-score{font-size:24px;font-weight:800}.spark{position:fixed;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg);opacity:0}}#quiz{min-height:calc(100dvh - 100px)}#quiz .actions{margin-top:30px}#saveStatus{font-size:13px;color:#69718a}#teacher.active #waitingInfo,#teacher.final #waitingInfo{display:none}#teacher.active #start,#teacher.final #start,#teacher.final #end{display:none}#teacher.active .table-scroll{display:none}#teacher.final #names{display:none}#teacher:not(.active):not(.final) #names{display:none}#teacher.final #boardTitle{display:none}#teacher:not(.final) #finalSummary,#teacher:not(.final) #back{display:none}#teacher.final #count{display:none}
 .remove-player{color:#b91c1c!important;background:#fff1f2!important;min-height:40px;padding:6px 16px;font-size:22px} #teacher:not(.active):not(.final) td:last-child{text-align:right}
 .security{text-align:center}.security button{width:100%}
+
+.word{
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:none;
+}
+.word:focus-visible{outline:3px solid #dacdff;border-color:#7138e5}
+.words{min-height:52px;border-radius:10px}
+.words.over,.gap.over{outline:3px solid #dacdff}
+.gap{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  vertical-align:middle;
+  min-width:min(100%,190px);
+  min-height:52px;
+  padding:6px 8px;
+  margin:4px 5px;
+  border:2px dashed #c8b8f5;
+  border-radius:10px;
+  background:white;
+  line-height:1.3;
+}
+.gap.over{border-color:#7138e5}
+.gaphint{color:#9a93b8;font-size:14px;padding:0 4px}
+.slot{
+  display:inline-block;
+  width:56px;
+  height:38px;
+  border:2px dashed #7138e5;
+  border-radius:9px;
+}
+.word.ghost{
+  position:fixed;
+  z-index:9999;
+  margin:0;
+  pointer-events:none;
+  cursor:grabbing;
+  border-color:#7138e5;
+  box-shadow:0 10px 24px #16164c2e;
+  transform:rotate(-3deg) scale(1.06);
+}
+body.dragging,body.dragging *{
+  cursor:grabbing!important;
+  user-select:none;
+  -webkit-user-select:none;
+}
 </style>
 </head>
 
@@ -202,12 +252,12 @@ a{color:#6832cb}
   <h2>Complete the Phone Conversation</h2>
   <p class="muted">
     Put the words in the correct order.
-    Write the complete missing phrase.
+    Drag each word into the blank in the sentence.
   </p>
   <div class="progress"><div id="fill"></div></div>
 
   <div class="wordsbox">
-    <strong>Put these words in order:</strong>
+    <strong>Hold a word and drag it into the sentence:</strong>
     <div class="words" id="words"></div>
   </div>
 
@@ -217,8 +267,8 @@ a{color:#6832cb}
   </div>
 
   <p class="muted">
-    Use all the words. Capital letters and punctuation
-    do not affect your score.
+    Use all the words. Drag words to reorder them, or tap a word to move it back.
+    Capital letters and punctuation do not affect your score.
   </p>
 
   <div class="actions">
@@ -537,12 +587,246 @@ function addLine(container,speaker,text){
   container.append(line);
 }
 
-function saveCurrentAnswer(){
-  const field=$("answerInput");
-  if(field&&selected[index]){
-    answers[selected[index].id]=field.value;
-    saveProgress();
+let tray=[],gap=[],gapEl=null,arrangedFor=null,drag=null,hover=null,scrollTimer=null;
+
+function arrange(q){
+  const pool=q.words.map((w,i)=>({id:i,w,used:false}));
+  const placed=[];
+  let rest=String(answers[q.id]||"").trim().toLowerCase();
+
+  while(rest){
+    const hit=pool.find(p=>{
+      const w=p.w.toLowerCase();
+      return !p.used&&(rest===w||rest.startsWith(w+" "));
+    });
+    if(!hit)break;
+    hit.used=true;
+    placed.push(hit);
+    rest=rest.slice(hit.w.length).trim();
   }
+
+  gap=placed.map(p=>({id:p.id,w:p.w}));
+  tray=pool.filter(p=>!p.used).map(p=>({id:p.id,w:p.w}));
+  arrangedFor=q.id;
+}
+
+function commitArrangement(){
+  const q=selected[index];
+  if(!q||arrangedFor!==q.id)return;
+  answers[q.id]=gap.map(t=>t.w).join(" ");
+  saveProgress();
+}
+
+function saveCurrentAnswer(){
+  commitArrangement();
+}
+
+function makeTile(tile,zone){
+  const item=document.createElement("span");
+  item.className="word";
+  item.textContent=tile.w;
+  item.tabIndex=0;
+  item.dataset.tile=tile.id;
+  item.setAttribute("role","button");
+  item.setAttribute(
+    "aria-label",
+    tile.w+(zone==="gap"
+      ?". In your sentence. Press Enter to remove, or the arrow keys to move."
+      :". Press Enter to add to your sentence.")
+  );
+  item.addEventListener("pointerdown",event=>{
+    startDrag(event,tile,zone,item);
+  });
+  item.addEventListener("keydown",event=>keyTile(event,tile,zone));
+  item.addEventListener("contextmenu",event=>event.preventDefault());
+  return item;
+}
+
+function fillZone(el,list,zone){
+  el.replaceChildren();
+  const at=drag&&hover&&hover.zone===zone?hover.index:-1;
+  const items=list.slice();
+  if(at>-1)items.splice(at,0,null);
+
+  items.forEach(tile=>{
+    if(tile===null){
+      const slot=document.createElement("span");
+      slot.className="slot";
+      el.append(slot);
+    }else{
+      el.append(makeTile(tile,zone));
+    }
+  });
+
+  if(zone==="gap"&&!items.length){
+    const hint=document.createElement("span");
+    hint.className="gaphint";
+    hint.textContent="Drop the words here";
+    el.append(hint);
+  }
+
+  el.classList.toggle("over",at>-1);
+}
+
+function drawZones(){
+  if(!gapEl)return;
+  fillZone($("words"),tray,"tray");
+  fillZone(gapEl,gap,"gap");
+}
+
+function afterMove(focusId){
+  commitArrangement();
+  notice("");
+  drawZones();
+  if(focusId!=null){
+    const node=document.querySelector('[data-tile="'+focusId+'"]');
+    if(node)node.focus();
+  }
+}
+
+function keyTile(event,tile,zone){
+  if(submitted||drag)return;
+  const list=zone==="gap"?gap:tray;
+  const at=list.indexOf(tile);
+  if(at<0)return;
+
+  if(event.key==="Enter"||event.key===" "){
+    event.preventDefault();
+    list.splice(at,1);
+    (zone==="gap"?tray:gap).push(tile);
+    afterMove(tile.id);
+  }else if(
+    zone==="gap"&&
+    (event.key==="ArrowLeft"||event.key==="ArrowRight")
+  ){
+    const to=at+(event.key==="ArrowLeft"?-1:1);
+    if(to<0||to>=gap.length)return;
+    event.preventDefault();
+    gap.splice(at,1);
+    gap.splice(to,0,tile);
+    afterMove(tile.id);
+  }
+}
+
+function zoneAt(x,y){
+  const zones=[[gapEl,"gap"],[$("words"),"tray"]];
+  for(const [el,zone] of zones){
+    const r=el.getBoundingClientRect();
+    if(
+      x>=r.left-14&&x<=r.right+14&&
+      y>=r.top-14&&y<=r.bottom+14
+    )return {el,zone};
+  }
+  return null;
+}
+
+function indexIn(el,x,y){
+  const tiles=[...el.querySelectorAll(".word")];
+  for(let i=0;i<tiles.length;i++){
+    const r=tiles[i].getBoundingClientRect();
+    if(y<r.top)return i;
+    if(y<=r.bottom&&x<r.left+r.width/2)return i;
+  }
+  return tiles.length;
+}
+
+function startDrag(event,tile,zone,node){
+  if(submitted||drag)return;
+  if(event.pointerType==="mouse"&&event.button!==0)return;
+  event.preventDefault();
+
+  const list=zone==="gap"?gap:tray;
+  const from=list.indexOf(tile);
+  if(from<0)return;
+
+  const box=node.getBoundingClientRect();
+  const ghost=node.cloneNode(true);
+  ghost.classList.add("ghost");
+  ghost.removeAttribute("tabindex");
+  ghost.removeAttribute("role");
+  ghost.style.width=box.width+"px";
+  document.body.append(ghost);
+
+  const dx=event.clientX-box.left;
+  const dy=event.clientY-box.top;
+  const place=(x,y)=>{
+    ghost.style.left=(x-dx)+"px";
+    ghost.style.top=(y-dy)+"px";
+  };
+  place(event.clientX,event.clientY);
+
+  drag={
+    tile,zone,from,ghost,
+    startX:event.clientX,
+    startY:event.clientY,
+    y:event.clientY,
+    moved:false
+  };
+
+  list.splice(from,1);
+  hover={zone,index:from};
+  document.body.classList.add("dragging");
+  drawZones();
+
+  const move=ev=>{
+    if(!drag)return;
+    drag.y=ev.clientY;
+    if(
+      Math.abs(ev.clientX-drag.startX)+
+      Math.abs(ev.clientY-drag.startY)>6
+    )drag.moved=true;
+
+    place(ev.clientX,ev.clientY);
+    const hit=zoneAt(ev.clientX,ev.clientY);
+    hover=hit
+      ?{zone:hit.zone,index:indexIn(hit.el,ev.clientX,ev.clientY)}
+      :null;
+    drawZones();
+  };
+
+  const up=ev=>{
+    document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",up);
+    document.removeEventListener("pointercancel",up);
+    clearInterval(scrollTimer);
+
+    const d=drag;
+    if(!d)return;
+    if(ev&&ev.type==="pointercancel"){
+      hover=null;
+      d.moved=true;
+    }
+
+    d.ghost.remove();
+    document.body.classList.remove("dragging");
+
+    let target,at;
+    if(!d.moved){
+      target=d.zone==="gap"?"tray":"gap";
+      at=target==="gap"?gap.length:tray.length;
+    }else if(hover){
+      target=hover.zone;
+      at=hover.index;
+    }else{
+      target=d.zone;
+      at=d.from;
+    }
+
+    (target==="gap"?gap:tray).splice(at,0,d.tile);
+    drag=null;
+    hover=null;
+    afterMove(null);
+  };
+
+  document.addEventListener("pointermove",move);
+  document.addEventListener("pointerup",up);
+  document.addEventListener("pointercancel",up);
+
+  scrollTimer=setInterval(()=>{
+    if(!drag)return;
+    if(drag.y<70)window.scrollBy(0,-14);
+    else if(drag.y>window.innerHeight-70)window.scrollBy(0,14);
+  },16);
 }
 
 function render(){
@@ -558,16 +842,6 @@ function render(){
   $("fill").style.width=
     ((index+1)/selected.length*100)+"%";
 
-  const words=$("words");
-  words.replaceChildren();
-
-  q.words.forEach(value=>{
-    const item=document.createElement("span");
-    item.className="word";
-    item.textContent=value;
-    words.append(item);
-  });
-
   const lines=$("conversationLines");
   lines.replaceChildren();
 
@@ -582,42 +856,29 @@ function render(){
   speaker.className="speaker";
   speaker.textContent=q.speaker+":";
 
-  const field=document.createElement("input");
-  field.type="text";
-  field.id="answerInput";
-  field.className="answer";
-  field.placeholder="Write the words in order";
-  field.autocomplete="off";
-  field.autocapitalize="off";
-  field.spellcheck=false;
-  field.maxLength=120;
-  field.value=answers[q.id]||"";
-  field.setAttribute("aria-label","Missing phrase");
-
-  field.addEventListener("input",()=>{
-    answers[q.id]=field.value;
-    saveProgress();
-    notice("");
-  });
-
-  field.addEventListener("keydown",event=>{
-    if(event.key==="Enter"){
-      event.preventDefault();
-      $("next").click();
-    }
-  });
+  gapEl=document.createElement("span");
+  gapEl.className="gap";
+  gapEl.setAttribute("role","group");
+  gapEl.setAttribute("aria-label","Missing phrase");
 
   line.append(
     speaker,
     document.createTextNode(q.prefix),
-    field,
+    gapEl,
     document.createTextNode(q.suffix)
   );
   lines.append(line);
 
+  drag=null;
+  hover=null;
+  arrange(q);
+  drawZones();
+
   $("prev").disabled=index===0;
   $("next").textContent=
     index===selected.length-1?"Submit Answers":"Next";
+
+  try{window.Telegram?.WebApp?.disableVerticalSwipes?.()}catch{}
 }
 
 $("prev").onclick=()=>{
