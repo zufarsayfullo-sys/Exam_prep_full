@@ -33,9 +33,19 @@
       "form": "past-simple",
       "prompt": "B: No, what ___ this time?",
       "cue": "happen",
-      "answer": "has happened"
+      "answer": "has happened",
       "alternatives": [
-        "'s happened"
+        "'s happened",
+        "’s happened",
+        "‘s happened",
+        "ʼs happened",
+        "`s happened",
+        "what's happened",
+        "what’s happened",
+        "what‘s happened",
+        "whatʼs happened",
+        "what`s happened"
+      ]
     },
     {
       "id": "el-07-005",
@@ -53,7 +63,16 @@
       "cue": "finish",
       "answer": "have finished",
       "alternatives": [
-        "I've finished"
+        "I've finished",
+        "I’ve finished",
+        "I‘ve finished",
+        "Iʼve finished",
+        "I`ve finished",
+        "'ve finished",
+        "’ve finished",
+        "‘ve finished",
+        "ʼve finished",
+        "`ve finished"
       ]
     },
     {
@@ -62,7 +81,19 @@
       "form": "present-perfect",
       "prompt": "She ___ to London twice.",
       "cue": "be",
-      "answer": "has been"
+      "answer": "has been",
+      "alternatives": [
+        "'s been",
+        "’s been",
+        "‘s been",
+        "ʼs been",
+        "`s been",
+        "She's been",
+        "She’s been",
+        "She‘s been",
+        "Sheʼs been",
+        "She`s been"
+      ]
     },
     {
       "id": "el-07-008",
@@ -78,7 +109,19 @@
       "form": "present-perfect",
       "prompt": "We ___ that film three times.",
       "cue": "see",
-      "answer": "have seen"
+      "answer": "have seen",
+      "alternatives": [
+        "'ve seen",
+        "’ve seen",
+        "‘ve seen",
+        "ʼve seen",
+        "`ve seen",
+        "We've seen",
+        "We’ve seen",
+        "We‘ve seen",
+        "Weʼve seen",
+        "We`ve seen"
+      ]
     },
     {
       "id": "el-07-010",
@@ -86,7 +129,19 @@
       "form": "present-perfect",
       "prompt": "He ___ his keys, so he can't open the door.",
       "cue": "lose",
-      "answer": "has lost"
+      "answer": "has lost",
+      "alternatives": [
+        "'s lost",
+        "’s lost",
+        "‘s lost",
+        "ʼs lost",
+        "`s lost",
+        "He's lost",
+        "He’s lost",
+        "He‘s lost",
+        "Heʼs lost",
+        "He`s lost"
+      ]
     },
     {
       "id": "el-07-011",
@@ -94,7 +149,19 @@
       "form": "present-perfect",
       "prompt": "They ___ their grandparents this week.",
       "cue": "visit",
-      "answer": "have visited"
+      "answer": "have visited",
+      "alternatives": [
+        "'ve visited",
+        "’ve visited",
+        "‘ve visited",
+        "ʼve visited",
+        "`ve visited",
+        "They've visited",
+        "They’ve visited",
+        "They‘ve visited",
+        "Theyʼve visited",
+        "They`ve visited"
+      ]
     },
     {
       "id": "el-07-012",
@@ -104,7 +171,16 @@
       "cue": "ride/never",
       "answer": "have never ridden",
       "alternatives": [
-        "I've never ridden"
+        "I've never ridden",
+        "I’ve never ridden",
+        "I‘ve never ridden",
+        "Iʼve never ridden",
+        "I`ve never ridden",
+        "'ve never ridden",
+        "’ve never ridden",
+        "‘ve never ridden",
+        "ʼve never ridden",
+        "`ve never ridden"
       ]
     },
     {
@@ -113,7 +189,19 @@
       "form": "present-perfect",
       "prompt": "My sister ___ a new bicycle recently.",
       "cue": "buy",
-      "answer": "has bought"
+      "answer": "has bought",
+      "alternatives": [
+        "'s bought",
+        "’s bought",
+        "‘s bought",
+        "ʼs bought",
+        "`s bought",
+        "My sister's bought",
+        "My sister’s bought",
+        "My sister‘s bought",
+        "My sisterʼs bought",
+        "My sister`s bought"
+      ]
     },
     {
       "id": "el-07-014",
@@ -129,7 +217,19 @@
       "form": "present-perfect",
       "prompt": "We ___ here for three years.",
       "cue": "live",
-      "answer": "have lived"
+      "answer": "have lived",
+      "alternatives": [
+        "'ve lived",
+        "’ve lived",
+        "‘ve lived",
+        "ʼve lived",
+        "`ve lived",
+        "We've lived",
+        "We’ve lived",
+        "We‘ve lived",
+        "Weʼve lived",
+        "We`ve lived"
+      ]
     },
     {
       "id": "el-07-016",
@@ -137,7 +237,19 @@
       "form": "present-perfect",
       "prompt": "Tom ___ his lunch already.",
       "cue": "eat",
-      "answer": "has eaten"
+      "answer": "has eaten",
+      "alternatives": [
+        "'s eaten",
+        "’s eaten",
+        "‘s eaten",
+        "ʼs eaten",
+        "`s eaten",
+        "Tom's eaten",
+        "Tom’s eaten",
+        "Tom‘s eaten",
+        "Tomʼs eaten",
+        "Tom`s eaten"
+      ]
     },
     {
       "id": "el-07-017",
@@ -145,7 +257,19 @@
       "form": "present-perfect",
       "prompt": "I ___ that book before.",
       "cue": "read",
-      "answer": "have read"
+      "answer": "have read",
+      "alternatives": [
+        "'ve read",
+        "’ve read",
+        "‘ve read",
+        "ʼve read",
+        "`ve read",
+        "I've read",
+        "I’ve read",
+        "I‘ve read",
+        "Iʼve read",
+        "I`ve read"
+      ]
     },
     {
       "id": "el-07-018",
@@ -155,7 +279,16 @@
       "cue": "not / see",
       "answer": "has not seen",
       "alternatives": [
-        "hasn't seen"
+        "hasn't seen",
+        "hasn’t seen",
+        "hasn‘t seen",
+        "hasnʼt seen",
+        "hasn`t seen",
+        "She hasn't seen",
+        "She hasn’t seen",
+        "She hasn‘t seen",
+        "She hasnʼt seen",
+        "She hasn`t seen"
       ]
     },
     {
@@ -172,7 +305,14 @@
       "form": "present-perfect",
       "prompt": "The children ___ their homework.",
       "cue": "finish",
-      "answer": "have finished"
+      "answer": "have finished",
+      "alternatives": [
+        "'ve finished",
+        "’ve finished",
+        "‘ve finished",
+        "ʼve finished",
+        "`ve finished"
+      ]
     },
     {
       "id": "el-07-021",
@@ -180,7 +320,19 @@
       "form": "present-perfect",
       "prompt": "My father ___ his phone, so he needs a new one.",
       "cue": "break",
-      "answer": "has broken"
+      "answer": "has broken",
+      "alternatives": [
+        "'s broken",
+        "’s broken",
+        "‘s broken",
+        "ʼs broken",
+        "`s broken",
+        "My father's broken",
+        "My father’s broken",
+        "My father‘s broken",
+        "My fatherʼs broken",
+        "My father`s broken"
+      ]
     },
     {
       "id": "el-07-022",
@@ -190,7 +342,16 @@
       "cue": "be/never",
       "answer": "have never been",
       "alternatives": [
-        "I've never been"
+        "I've never been",
+        "I’ve never been",
+        "I‘ve never been",
+        "Iʼve never been",
+        "I`ve never been",
+        "'ve never been",
+        "’ve never been",
+        "‘ve never been",
+        "ʼve never been",
+        "`ve never been"
       ]
     },
     {
@@ -207,7 +368,19 @@
       "form": "present-perfect",
       "prompt": "She ___ English since she was ten.",
       "cue": "study",
-      "answer": "has studied"
+      "answer": "has studied",
+      "alternatives": [
+        "'s studied",
+        "’s studied",
+        "‘s studied",
+        "ʼs studied",
+        "`s studied",
+        "She's studied",
+        "She’s studied",
+        "She‘s studied",
+        "Sheʼs studied",
+        "She`s studied"
+      ]
     },
     {
       "id": "el-07-025",
@@ -215,7 +388,19 @@
       "form": "present-perfect",
       "prompt": "We ___ the kitchen.",
       "cue": "clean/already",
-      "answer": "have already cleaned"
+      "answer": "have already cleaned",
+      "alternatives": [
+        "'ve already cleaned",
+        "’ve already cleaned",
+        "‘ve already cleaned",
+        "ʼve already cleaned",
+        "`ve already cleaned",
+        "We've already cleaned",
+        "We’ve already cleaned",
+        "We‘ve already cleaned",
+        "Weʼve already cleaned",
+        "We`ve already cleaned"
+      ]
     },
     {
       "id": "el-07-026",
@@ -225,7 +410,16 @@
       "cue": "not / have",
       "answer": "has not had",
       "alternatives": [
-        "hasn't had"
+        "hasn't had",
+        "hasn’t had",
+        "hasn‘t had",
+        "hasnʼt had",
+        "hasn`t had",
+        "He hasn't had",
+        "He hasn’t had",
+        "He hasn‘t had",
+        "He hasnʼt had",
+        "He hasn`t had"
       ]
     },
     {
@@ -242,7 +436,14 @@
       "form": "present-perfect",
       "prompt": "My friends ___ to the cinema this month.",
       "cue": "be",
-      "answer": "have been"
+      "answer": "have been",
+      "alternatives": [
+        "'ve been",
+        "’ve been",
+        "‘ve been",
+        "ʼve been",
+        "`ve been"
+      ]
     },
     {
       "id": "el-07-029",
@@ -250,7 +451,19 @@
       "form": "present-perfect",
       "prompt": "I ___ my glasses, and now I can't find them.",
       "cue": "lose",
-      "answer": "have lost"
+      "answer": "have lost",
+      "alternatives": [
+        "'ve lost",
+        "’ve lost",
+        "‘ve lost",
+        "ʼve lost",
+        "`ve lost",
+        "I've lost",
+        "I’ve lost",
+        "I‘ve lost",
+        "Iʼve lost",
+        "I`ve lost"
+      ]
     },
     {
       "id": "el-07-030",
@@ -258,7 +471,19 @@
       "form": "present-perfect",
       "prompt": "She ___ a plane.",
       "cue": "fly/never",
-      "answer": "has never flown"
+      "answer": "has never flown",
+      "alternatives": [
+        "'s never flown",
+        "’s never flown",
+        "‘s never flown",
+        "ʼs never flown",
+        "`s never flown",
+        "She's never flown",
+        "She’s never flown",
+        "She‘s never flown",
+        "Sheʼs never flown",
+        "She`s never flown"
+      ]
     },
     {
       "id": "el-07-031",
@@ -266,7 +491,19 @@
       "form": "present-perfect",
       "prompt": "They ___ in this house since 2020.",
       "cue": "live",
-      "answer": "have lived"
+      "answer": "have lived",
+      "alternatives": [
+        "'ve lived",
+        "’ve lived",
+        "‘ve lived",
+        "ʼve lived",
+        "`ve lived",
+        "They've lived",
+        "They’ve lived",
+        "They‘ve lived",
+        "Theyʼve lived",
+        "They`ve lived"
+      ]
     },
     {
       "id": "el-07-032",
@@ -282,7 +519,19 @@
       "form": "present-perfect",
       "prompt": "My brother ___ home.",
       "cue": "come/just",
-      "answer": "has just come"
+      "answer": "has just come",
+      "alternatives": [
+        "'s just come",
+        "’s just come",
+        "‘s just come",
+        "ʼs just come",
+        "`s just come",
+        "My brother's just come",
+        "My brother’s just come",
+        "My brother‘s just come",
+        "My brotherʼs just come",
+        "My brother`s just come"
+      ]
     },
     {
       "id": "el-07-034",
@@ -290,7 +539,19 @@
       "form": "present-perfect",
       "prompt": "I ___ my teacher an email today.",
       "cue": "send",
-      "answer": "have sent"
+      "answer": "have sent",
+      "alternatives": [
+        "'ve sent",
+        "’ve sent",
+        "‘ve sent",
+        "ʼve sent",
+        "`ve sent",
+        "I've sent",
+        "I’ve sent",
+        "I‘ve sent",
+        "Iʼve sent",
+        "I`ve sent"
+      ]
     },
     {
       "id": "el-07-035",
@@ -298,7 +559,19 @@
       "form": "present-perfect",
       "prompt": "She ___ three books this month.",
       "cue": "read",
-      "answer": "has read"
+      "answer": "has read",
+      "alternatives": [
+        "'s read",
+        "’s read",
+        "‘s read",
+        "ʼs read",
+        "`s read",
+        "She's read",
+        "She’s read",
+        "She‘s read",
+        "Sheʼs read",
+        "She`s read"
+      ]
     },
     {
       "id": "el-07-036",
@@ -306,7 +579,19 @@
       "form": "present-perfect",
       "prompt": "We ___ this game before.",
       "cue": "play/never",
-      "answer": "have never played"
+      "answer": "have never played",
+      "alternatives": [
+        "'ve never played",
+        "’ve never played",
+        "‘ve never played",
+        "ʼve never played",
+        "`ve never played",
+        "We've never played",
+        "We’ve never played",
+        "We‘ve never played",
+        "Weʼve never played",
+        "We`ve never played"
+      ]
     },
     {
       "id": "el-07-037",
@@ -322,7 +607,19 @@
       "form": "present-perfect",
       "prompt": "I ___ my bag, so I can go now.",
       "cue": "pack",
-      "answer": "have packed"
+      "answer": "have packed",
+      "alternatives": [
+        "'ve packed",
+        "’ve packed",
+        "‘ve packed",
+        "ʼve packed",
+        "`ve packed",
+        "I've packed",
+        "I’ve packed",
+        "I‘ve packed",
+        "Iʼve packed",
+        "I`ve packed"
+      ]
     },
     {
       "id": "el-07-039",
