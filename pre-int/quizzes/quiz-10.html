@@ -8,6 +8,13 @@
 #teacher.active,#teacher.final{min-height:calc(100dvh - 90px)}body.board .wrap{max-width:1600px}body.board .brand{margin-bottom:10px}.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}.name-card{border:1px solid #e6e4f5;border-radius:16px;padding:20px;text-align:center;font-size:clamp(18px,2.5vw,30px);font-weight:750;overflow-wrap:anywhere;background:white}.name-card.done{background:#dcfce7;border-color:#86efac}.name-card.lock{background:#fee2e2;border-color:#fca5a5}.name-card button{display:block;margin:10px auto 0}.podium{display:flex;align-items:end;justify-content:center;gap:12px;margin:24px 0}.podium div{flex:1;max-width:230px;text-align:center;background:#f0eaff;border-radius:16px;padding:18px;overflow-wrap:anywhere}.podium div:first-child{background:#fef0b7}.final-score{font-size:24px;font-weight:800}.spark{position:fixed;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg);opacity:0}}#quiz{min-height:calc(100dvh - 100px)}#quiz .actions{margin-top:30px}#saveStatus{font-size:13px;color:#69718a}#teacher.active #waitingInfo,#teacher.final #waitingInfo{display:none}#teacher.active #start,#teacher.final #start,#teacher.final #end{display:none}#teacher.active .table-scroll{display:none}#teacher.final #names{display:none}#teacher:not(.active):not(.final) #names{display:none}#teacher.final #boardTitle{display:none}#teacher:not(.final) #finalSummary,#teacher:not(.final) #back{display:none}#teacher.final #count{display:none}
 .remove-player{color:#b91c1c!important;background:#fff1f2!important;min-height:40px;padding:6px 16px;font-size:22px} #teacher:not(.active):not(.final) td:last-child{text-align:right}
 .security{text-align:center}.security button{width:100%}
+
+.bankchip{padding:9px 14px;border:2px solid transparent;font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.bankchip:hover{background:#e6e0f7}
+.bankchip.picked{background:#7138e5;border-color:#7138e5;color:#fff}
+.bankchip:focus-visible,.gap:focus-visible{outline:2px solid #7138e5;outline-offset:2px}
+.gap{display:inline-block;vertical-align:middle;min-width:clamp(96px,26vw,150px);max-width:100%;padding:8px 12px;margin:2px 4px;border:1px solid #c7b9ee;border-bottom:3px solid #7138e5;border-radius:9px;background:#fff;color:#7138e5;font:inherit;font-size:18px;font-weight:700;line-height:1.4;text-align:center;cursor:pointer}
+.gap.empty{color:#b3a8d6;font-weight:500}
 </style>
 </head>
 <body><main class="wrap">
@@ -18,7 +25,7 @@
 <section class="card hidden" id="waiting"><h1>You're in!</h1><p class="muted">Wait for your teacher to start the quiz.</p></section>
 <section class="card hidden security" id="rules"><span class="tag">Exam Mode</span><h1>Before you start</h1><p>Do not leave the quiz, switch apps or minimise Telegram. An interruption may lock your attempt. Only your teacher can unlock it.</p><button id="acceptRules">I understand — Start Quiz</button></section>
 <section class="card hidden security" id="locked"><span class="tag">Exam Mode</span><h1>🔒 Quiz Locked</h1><p>Your quiz has been interrupted. Please contact your teacher.</p><p id="lockStatus" class="muted">Waiting for teacher approval.</p></section>
-<section class="card hidden" id="quiz"><span class="tag" id="counter"></span><h2>Complete the sentence</h2><p class="muted">Complete both blanks: type the correct form of make or do, then a word from the word bank.</p><div class="wordbank"><div class="banktitle">WORD BANK</div><div id="wordbank" class="bankitems"></div></div><div class="progress"><div id="fill"></div></div><div class="question" id="prompt"></div><div class="actions"><button class="alt" id="prev">Previous</button><button id="next">Next</button></div></section>
+<section class="card hidden" id="quiz"><span class="tag" id="counter"></span><h2>Complete the sentence</h2><p class="muted">Complete both blanks: tap make or do in the first box, then tap a word from the word bank.</p><div class="wordbank"><div class="banktitle">MAKE OR DO</div><div id="verbbank" class="bankitems"></div></div><div class="wordbank"><div class="banktitle">WORD BANK</div><div id="wordbank" class="bankitems"></div></div><div class="progress"><div id="fill"></div></div><div class="question" id="prompt"></div><div class="actions"><button class="alt" id="prev">Previous</button><button id="next">Next</button></div></section>
 <section class="card hidden" id="result"><span class="tag">Your result</span><h1 id="score"></h1><p id="outcome"></p><button class="alt" id="toggleReview">Review answers</button><div class="hidden" id="review"></div></section>
 <p id="notice" role="status" aria-live="polite"></p>
 </main>
@@ -31,6 +38,7 @@ const PUBLIC_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsI
 const QUIZ_TITLE="Make or Do — Common Expressions";
 const QUIZ_PATH="pre-int/quizzes/quiz-10.html";
 const BANK_FILE="quiz-10.bank.json";
+const VERB_BANK=["make","do"];
 const QUESTION_COUNT=10,PASS_MARK=80;
 const TEACHER_KEY="eps2_teacher",PLAYER_KEY="eps2_player",PROGRESS_PREFIX="eps2_preint_quiz10_progress_";
 const $=id=>document.getElementById(id);
@@ -50,16 +58,25 @@ function validateBank(data){
  if(!Array.isArray(questions)||questions.length!==70)throw Error("Expected 70 questions.");
  const ids=new Set(),prompts=new Set();
  for(const q of questions){
-  if(!q||typeof q.id!=="string"||typeof q.prompt!=="string"||!Array.isArray(q.answer)||q.answer.length!==2||q.answer.some(a=>typeof a!=="string")||q.type!=="typed-double-gap"||q.answer.some(a=>!a.trim())||!q.prompt.trim()||q.prompt.split("___").length!==3||!WORD_BANK.includes(q.answer[1])||ids.has(q.id)||prompts.has(normalize(q.prompt)))throw Error("Invalid or repeated question: "+(q?.id||"unknown"));
+  if(!q||typeof q.id!=="string"||typeof q.prompt!=="string"||!Array.isArray(q.answer)||q.answer.length!==2||q.answer.some(a=>typeof a!=="string")||q.type!=="choice-double-gap"||!VERB_BANK.includes(q.answer[0])||q.answer.some(a=>!a.trim())||!q.prompt.trim()||q.prompt.split("___").length!==3||!WORD_BANK.includes(q.answer[1])||ids.has(q.id)||prompts.has(normalize(q.prompt)))throw Error("Invalid or repeated question: "+(q?.id||"unknown"));
   ids.add(q.id);prompts.add(normalize(q.prompt));
  }
  return questions;
+}
+function makeChip(word,slot){const chip=document.createElement("button");chip.type="button";chip.className="bankchip";chip.textContent=word;chip.setAttribute("aria-pressed","false");chip.onclick=()=>pick(slot,word);return chip;}
+function pick(slot,word){
+ if(submitted)return;const q=selected[index];if(!q)return;
+ const current=Array.isArray(answers[q.id])?answers[q.id]:["",""];
+ current[slot]=current[slot]===word?"":word;answers[q.id]=current;saveProgress();notice("");render();
+}
+function markPicked(current){
+ [["verbbank",0],["wordbank",1]].forEach(([id,slot])=>{document.querySelectorAll("#"+id+" .bankchip").forEach(chip=>{const on=!!current[slot]&&chip.textContent===current[slot];chip.classList.toggle("picked",on);chip.setAttribute("aria-pressed",on?"true":"false");});});
 }
 async function loadBank(){
  if(BANK.length===70)return true;
  if(bankLoading)return bankLoading;
  bankLoading=(async()=>{
-  try{const response=await fetch(BANK_FILE,{cache:"no-store"});if(!response.ok)throw Error("Question bank HTTP "+response.status);const data=await response.json();WORD_BANK=data.wordBank;if(!Array.isArray(WORD_BANK)||WORD_BANK.length!==14||new Set(WORD_BANK).size!==14)throw Error("Expected 14 unique word bank options.");BANK=validateBank(data);const wb=$("wordbank");wb.replaceChildren();WORD_BANK.forEach(word=>{const chip=document.createElement("span");chip.className="bankchip";chip.textContent=word;wb.append(chip);});$("create").disabled=false;$("create").textContent="Create Live Session";notice("");return true;}
+  try{const response=await fetch(BANK_FILE,{cache:"no-store"});if(!response.ok)throw Error("Question bank HTTP "+response.status);const data=await response.json();WORD_BANK=data.wordBank;if(!Array.isArray(WORD_BANK)||WORD_BANK.length!==14||new Set(WORD_BANK).size!==14)throw Error("Expected 14 unique word bank options.");BANK=validateBank(data);const wb=$("wordbank");wb.replaceChildren();WORD_BANK.forEach(word=>wb.append(makeChip(word,1)));const vb=$("verbbank");vb.replaceChildren();VERB_BANK.forEach(word=>vb.append(makeChip(word,0)));$("create").disabled=false;$("create").textContent="Create Live Session";notice("");return true;}
   catch(error){BANK=[];$("create").disabled=true;$("create").textContent="Question bank unavailable";notice("Question bank error: "+error.message);return false;}
  })();
  try{return await bankLoading;}finally{bankLoading=null;}
@@ -103,19 +120,19 @@ function render(){
  parts.forEach((part,i)=>{
   const span=document.createElement("span");span.textContent=part;prompt.append(span);
   if(i<2){
-   const input=document.createElement("input");input.type="text";input.className="answer";
-   input.placeholder=i===0?"make / do":"Word";input.autocomplete="off";input.spellcheck=false;
-   input.setAttribute("aria-label",i===0?"Correct form of make or do":"Missing word from word bank");input.value=current[i]||"";
-   input.addEventListener("input",()=>{current[i]=input.value;answers[q.id]=current;saveProgress();notice("");});
-   prompt.append(input);
+   const gap=document.createElement("button");gap.type="button";gap.className="gap"+(current[i]?"":" empty");gap.textContent=current[i]||"______";
+   gap.setAttribute("aria-label",(i===0?"Make or do":"Word from the word bank")+(current[i]?": "+current[i]+". Tap to clear.":": empty"));
+   gap.onclick=()=>pick(i,current[i]);
+   prompt.append(gap);
   }
  });
+ markPicked(current);
  $("prev").disabled=index===0;$("next").textContent=index===selected.length-1?"Submit Answers":"Next";
 }
 $("prev").onclick=()=>{if(submitted||!selected.length)return;if(index>0){index--;saveProgress();render();}};
 $("next").onclick=()=>run(async()=>{
  if(submitted)return;const q=selected[index];if(!q)throw Error("Question unavailable.");
- if(!Array.isArray(answers[q.id])||answers[q.id].some(a=>!normalize(a)))throw Error("Please fill in both blanks before continuing.");
+ if(!Array.isArray(answers[q.id])||answers[q.id].some(a=>!normalize(a)))throw Error("Please choose a word for both blanks before continuing.");
  if(index<selected.length-1){index++;saveProgress();render();return;}
  if(!confirm("Submit your 10 answers?"))return;
  const correct=selected.filter(q=>isCorrect(q,answers[q.id])).length,score=correct*10;
