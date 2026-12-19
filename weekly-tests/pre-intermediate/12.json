@@ -1,0 +1,158 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Personal assistant",
+   "ru": "Личный помощник",
+   "uz": "Shaxsiy yordamchi"
+  },
+  {
+   "en": "Enquiry",
+   "ru": "Запрос",
+   "uz": "So'rov"
+  },
+  {
+   "en": "Judge",
+   "ru": "Судья",
+   "uz": "Sudya"
+  },
+  {
+   "en": "Productivity",
+   "ru": "Продуктивность",
+   "uz": "Unumdorlik"
+  },
+  {
+   "en": "Candidate",
+   "ru": "Кандидат",
+   "uz": "Nomzod"
+  },
+  {
+   "en": "Accountant",
+   "ru": "Бухгалтер",
+   "uz": "Buxgalter"
+  },
+  {
+   "en": "Real-life",
+   "ru": "Реальный",
+   "uz": "Haqiqiy"
+  },
+  {
+   "en": "Light bulb",
+   "ru": "Лампочка",
+   "uz": "Lampochka"
+  },
+  {
+   "en": "Advertising campaign",
+   "ru": "Рекламная кампания",
+   "uz": "Reklama kampaniyasi"
+  },
+  {
+   "en": "Paperwork",
+   "ru": "Документация",
+   "uz": "Hujjatlar"
+  },
+  {
+   "en": "Neutral",
+   "ru": "Нейтральный",
+   "uz": "Neytral"
+  },
+  {
+   "en": "In a mess",
+   "ru": "В беспорядке",
+   "uz": "Tartibsizlikda"
+  },
+  {
+   "en": "Business",
+   "ru": "Дело",
+   "uz": "Ish"
+  },
+  {
+   "en": "Administration",
+   "ru": "Администрация",
+   "uz": "Ma'muriyat"
+  },
+  {
+   "en": "Negative",
+   "ru": "Негативный",
+   "uz": "Salbiy"
+  },
+  {
+   "en": "In detail",
+   "ru": "Подробно",
+   "uz": "Batafsil"
+  },
+  {
+   "en": "In trouble",
+   "ru": "Неприятности",
+   "uz": "Qiyin ahvolda"
+  },
+  {
+   "en": "Tattoo",
+   "ru": "Татуировка",
+   "uz": "Tatuirovka"
+  },
+  {
+   "en": "Entertain",
+   "ru": "Развлекать",
+   "uz": "Ko'ngil ochmoq"
+  },
+  {
+   "en": "Inventor",
+   "ru": "Изобретатель",
+   "uz": "Ixtirochi"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Rewrite the sentences with the infinitive + to.",
+   "example": {
+    "prompt": "I'm writing because I want to ask for a job.",
+    "answer": "I'm writing to ask for a job."
+   },
+   "questions": [
+    {
+     "type": "type",
+     "prompt": "I need to check my emails so I'm going to arrive early.",
+     "answer": "I'm going to arrive early to check my emails."
+    },
+    {
+     "type": "type",
+     "prompt": "Mike's gone because he's meeting a client.",
+     "answer": "Mike's gone to meet a client.",
+     "alternatives": [
+      "Mike has gone to meet a client."
+     ]
+    },
+    {
+     "type": "type",
+     "prompt": "They want to find a cure for AIDS so they're doing research.",
+     "answer": "They're doing research to find a cure for AIDS."
+    }
+   ]
+  },
+  {
+   "instruction": "Write questions and sentences in the present perfect using how long, for or since.",
+   "example": {
+    "prompt": "you / be / a journalist? Six months.",
+    "answer": "How long have you been a journalist? Six months."
+   },
+   "questions": [
+    {
+     "type": "type",
+     "prompt": "your wife / work / in medical research / many years?",
+     "answer": "Has your wife worked in medical research for many years?"
+    },
+    {
+     "type": "type",
+     "prompt": "Rebecca / not enjoy / her job / she started it",
+     "answer": "Rebecca hasn't enjoyed her job since she started it."
+    },
+    {
+     "type": "type",
+     "prompt": "I / not have / this office / a long time",
+     "answer": "I haven't had this office for a long time."
+    }
+   ]
+  }
+ ]
+}

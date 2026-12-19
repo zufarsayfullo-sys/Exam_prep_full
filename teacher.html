@@ -103,6 +103,8 @@ main{width:min(1180px,calc(100% - 32px));margin:18px auto 22px}.intro{margin-bot
  }
 }
 
+.wl{min-width:48px;height:39px;border-radius:10px;border:1px solid #d8e1f8;background:#f5f7fc;font-weight:800;color:#172554;cursor:pointer}
+.wl[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -255,22 +257,56 @@ main{width:min(1180px,calc(100% - 32px));margin:18px auto 22px}.intro{margin-bot
 
 </section>
 
-<section class="shortcuts"
- aria-label="Other teacher tools">
+<section class="panel" aria-label="Weekly Tests">
 
- <!-- ORIGINAL: WEEKLY TEST -->
+ <button class="panel-header"
+  id="wToggle"
+  type="button"
+  aria-expanded="true"
+  aria-controls="wBody">
 
- <div class="shortcut">
-
-  <span class="icon"
-   aria-hidden="true">▦</span>
+  <span class="icon" aria-hidden="true">▦</span>
 
   <span>
-   <strong>Weekly Test</strong>
-   <small>Coming Soon</small>
+   <strong>Weekly Tests</strong>
+   <small>Choose a level and open a unit test</small>
   </span>
 
+  <span class="chevron"
+   id="wChevron"
+   aria-hidden="true">⌃</span>
+
+ </button>
+
+ <div class="panel-body" id="wBody">
+
+  <div class="levels"
+   role="group"
+   aria-label="Weekly test level">
+
+   <button class="wl" type="button" data-folder="beginner" data-label="Beginner" data-units="10" aria-label="Beginner" title="Beginner" aria-pressed="true">B</button>
+   <button class="wl" type="button" data-folder="elementary" data-label="Elementary" data-units="12" aria-label="Elementary" title="Elementary" aria-pressed="false">E</button>
+   <button class="wl" type="button" data-folder="pre-intermediate" data-label="Pre-Intermediate" data-units="12" aria-label="Pre-Intermediate" title="Pre-Intermediate" aria-pressed="false">PI</button>
+   <button class="wl" type="button" data-folder="intermediate" data-label="Intermediate" data-units="12" aria-label="Intermediate" title="Intermediate" aria-pressed="false">I</button>
+   <button class="wl" type="button" data-folder="upper-intermediate" data-label="Upper-Intermediate" data-units="12" aria-label="Upper-Intermediate" title="Upper-Intermediate" aria-pressed="false">UI</button>
+
+  </div>
+
+  <div class="list-head">
+   <strong id="wLevelName">Beginner Weekly Tests</strong>
+   <span class="count" id="wCount" aria-live="polite"></span>
+  </div>
+
+  <div class="quizzes" id="wGrid" aria-live="polite">
+   <div class="message">Loading weekly tests…</div>
+  </div>
+
  </div>
+
+</section>
+
+<section class="shortcuts"
+ aria-label="Other teacher tools">
 
  <!-- ORIGINAL: UNDERPERFORMING STUDENTS -->
 
@@ -416,6 +452,50 @@ document.getElementById('toggle').addEventListener('click',()=>{
  document.getElementById('chevron').textContent=hidden?'⌄':'⌃';
 });
 selectLevel(buttons[0]);
+</script>
+
+
+<script>
+(function(){
+'use strict';
+const lv=[...document.querySelectorAll('.wl')],grid=document.getElementById('wGrid'),count=document.getElementById('wCount'),nameEl=document.getElementById('wLevelName');
+const cache=new Map();let req=0;
+function msg(t){grid.replaceChildren();const d=document.createElement('div');d.className='message';d.textContent=t;grid.append(d)}
+function render(folder,units){
+ grid.replaceChildren();
+ units.forEach(u=>{
+  const a=document.createElement('a');a.className='quiz';
+  a.href='weekly-tests/index.html?level='+encodeURIComponent(folder)+'&unit='+u.n;
+  const num=document.createElement('span');num.className='quiz-num';num.textContent='#'+String(u.n).padStart(2,'0');
+  const title=document.createElement('span');title.className='quiz-title';title.textContent='Unit '+u.n+(u.title?' · '+u.title:'');
+  a.append(num,title);grid.append(a);
+ });
+ count.textContent=units.length+' test'+(units.length===1?'':'s');
+ if(!units.length)msg('No weekly tests have been added for this level yet.');
+}
+async function load(btn){
+ lv.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ const folder=btn.dataset.folder,total=+btn.dataset.units,cur=++req;
+ nameEl.textContent=btn.dataset.label+' Weekly Tests';count.textContent='';
+ if(cache.has(folder)){render(folder,cache.get(folder));return}
+ msg('Loading weekly tests…');
+ const found=[];
+ await Promise.all(Array.from({length:total},(_,i)=>
+  fetch('weekly-tests/'+folder+'/'+(i+1)+'.json',{cache:'no-store'})
+   .then(r=>r.ok?r.json():null).catch(()=>null)
+   .then(j=>{if(j&&Array.isArray(j.words))found.push({n:i+1,title:typeof j.title==='string'?j.title:''})})));
+ found.sort((a,b)=>a.n-b.n);
+ if(found.length)cache.set(folder,found);
+ if(cur===req)render(folder,found);
+}
+lv.forEach(b=>b.addEventListener('click',()=>load(b)));
+document.getElementById('wToggle').addEventListener('click',()=>{
+ const body=document.getElementById('wBody'),hidden=!body.hidden;
+ body.hidden=hidden;document.getElementById('wToggle').setAttribute('aria-expanded',String(!hidden));
+ document.getElementById('wChevron').textContent=hidden?'⌄':'⌃';
+});
+load(lv[0]);
+})();
 </script>
 
 <!-- ======================================
