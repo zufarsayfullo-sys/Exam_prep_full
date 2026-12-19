@@ -1,0 +1,245 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Coffee",
+   "ru": "Кофе",
+   "uz": "Qahva"
+  },
+  {
+   "en": "Orange juice",
+   "ru": "Апельсиновый сок",
+   "uz": "Apelsin sharbati"
+  },
+  {
+   "en": "Special",
+   "ru": "Особенный",
+   "uz": "Maxsus (Noodatiy)"
+  },
+  {
+   "en": "Environment",
+   "ru": "Окружающая среда",
+   "uz": "Atrof-muhit"
+  },
+  {
+   "en": "Cake",
+   "ru": "Торт",
+   "uz": "Tort"
+  },
+  {
+   "en": "Flight",
+   "ru": "Рейс",
+   "uz": "Parvoz"
+  },
+  {
+   "en": "Filling",
+   "ru": "Начинка",
+   "uz": "Masalliq"
+  },
+  {
+   "en": "Tomorrow",
+   "ru": "Завтра",
+   "uz": "Ertaga"
+  },
+  {
+   "en": "A cup of",
+   "ru": "Чашка",
+   "uz": "Bir piyola"
+  },
+  {
+   "en": "Tea",
+   "ru": "Чай",
+   "uz": "Choy"
+  },
+  {
+   "en": "Sing",
+   "ru": "Петь",
+   "uz": "Kuylamoq"
+  },
+  {
+   "en": "Doughnut",
+   "ru": "Пончик",
+   "uz": "Shirin teshik kulcha"
+  },
+  {
+   "en": "Sweet",
+   "ru": "Сладкий",
+   "uz": "Shirin"
+  },
+  {
+   "en": "Tour",
+   "ru": "Тур",
+   "uz": "Sayohat"
+  },
+  {
+   "en": "Join",
+   "ru": "Присоединяться",
+   "uz": "Qo'shilmoq"
+  },
+  {
+   "en": "Drink",
+   "ru": "Напиток",
+   "uz": "Ichimlik"
+  },
+  {
+   "en": "A kind of",
+   "ru": "Вид",
+   "uz": "Tur"
+  },
+  {
+   "en": "International",
+   "ru": "Международный",
+   "uz": "Xalqaro"
+  },
+  {
+   "en": "Buy a house",
+   "ru": "Купить дом",
+   "uz": "Uy sotib olmoq"
+  },
+  {
+   "en": "The day after tomorrow",
+   "ru": "Послезавтра",
+   "uz": "Indinga"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Write full sentences with going to. Use the verbs in brackets.",
+   "example": {
+    "prompt": "Gina ___ next Friday. (play tennis)",
+    "answer": "Gina's going to play tennis next Friday."
+   },
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "Mia and Ed ___ TV tonight. (watch)",
+     "answers": [
+      [
+       "are going to watch"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "They ___ on Tuesday evening. (play football)",
+     "answers": [
+      [
+       "are going to play football"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Make questions with the correct form of going to. Use contractions where possible.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "I'm going to live in Sicily.\nWhere ___?",
+     "answers": [
+      [
+       "are you going to live"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "He's going to teach maths.\nWhat ___?",
+     "answers": [
+      [
+       "is he going to teach",
+       "'s he going to teach",
+       "What's he going to teach",
+       "What is he going to teach"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "We're going to visit my parents.\nWho ___?",
+     "answers": [
+      [
+       "are you going to visit",
+       "are we going to visit"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "The train's going to leave at 6.00 p.m.\nWhat time ___?",
+     "answers": [
+      [
+       "is the train going to leave",
+       "'s the train going to leave",
+       "What time's the train going to leave",
+       "What time is the train going to leave"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Write the question (A) and a negative short answer (B) with going to.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "(he / buy / new house)\nA: ___\nB: ✗ ___",
+     "answers": [
+      [
+       "Is he going to buy a new house",
+       "Is he going to buy a new house?"
+      ],
+      [
+       "No, he isn't",
+       "he isn't",
+       "No, he is not",
+       "No, he's not",
+       "he's not"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Choose the correct word.",
+   "questions": [
+    {
+     "type": "choose",
+     "prompt": "A: ___ you like swimming?\nB: No, I don't. I can't swim.",
+     "options": [
+      "Would",
+      "Do"
+     ],
+     "answer": "Do"
+    },
+    {
+     "type": "choose",
+     "prompt": "A: ___ you like a hot drink?\nB: Yes, please. I'd like a coffee.",
+     "options": [
+      "Would",
+      "Do"
+     ],
+     "answer": "Would"
+    },
+    {
+     "type": "choose",
+     "prompt": "A: What music ___ you like?\nB: I like pop music.",
+     "options": [
+      "would",
+      "do"
+     ],
+     "answer": "do"
+    },
+    {
+     "type": "choose",
+     "prompt": "A: What ___ you like doing in your free time?\nB: I like going to art galleries.",
+     "options": [
+      "would",
+      "do"
+     ],
+     "answer": "do"
+    }
+   ]
+  }
+ ]
+}

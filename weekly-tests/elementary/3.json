@@ -1,0 +1,219 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Forest",
+   "ru": "Лес",
+   "uz": "O'rmon"
+  },
+  {
+   "en": "Lookout",
+   "ru": "Наблюдатель",
+   "uz": "Kuzatuvchi"
+  },
+  {
+   "en": "Work long hours",
+   "ru": "Работать много часов",
+   "uz": "Uzoq vaqt ishlamoq"
+  },
+  {
+   "en": "Well-paid",
+   "ru": "Хорошо оплачиваемый",
+   "uz": "Yaxshi maoshli"
+  },
+  {
+   "en": "Dentist",
+   "ru": "Стоматолог",
+   "uz": "Tish shifokori"
+  },
+  {
+   "en": "Calm",
+   "ru": "Спокойный",
+   "uz": "Bosiq"
+  },
+  {
+   "en": "Police officer",
+   "ru": "Полицейский",
+   "uz": "Politsiya noziri"
+  },
+  {
+   "en": "Silent",
+   "ru": "Тихий",
+   "uz": "Ovozsiz"
+  },
+  {
+   "en": "Businessman",
+   "ru": "Бизнесмен",
+   "uz": "Tadbirkor"
+  },
+  {
+   "en": "Unusual",
+   "ru": "Необычный",
+   "uz": "Noodatiy"
+  },
+  {
+   "en": "Magazine",
+   "ru": "Журнал",
+   "uz": "Jurnal"
+  },
+  {
+   "en": "Nurse",
+   "ru": "Медсестра",
+   "uz": "Hamshira"
+  },
+  {
+   "en": "Retired",
+   "ru": "На пенсии",
+   "uz": "Nafaqaga chiqqan"
+  },
+  {
+   "en": "Colleague",
+   "ru": "Коллега",
+   "uz": "Hamkasb"
+  },
+  {
+   "en": "Fix",
+   "ru": "Починить",
+   "uz": "Tuzatmoq"
+  },
+  {
+   "en": "Forget",
+   "ru": "Забыть",
+   "uz": "Unutmoq"
+  },
+  {
+   "en": "Inside",
+   "ru": "Внутри",
+   "uz": "Ichkarida"
+  },
+  {
+   "en": "Ticket",
+   "ru": "Билет",
+   "uz": "Chipta"
+  },
+  {
+   "en": "Chef",
+   "ru": "Шеф-повар",
+   "uz": "Bosh oshpaz"
+  },
+  {
+   "en": "Photographer",
+   "ru": "Фотограф",
+   "uz": "Foto suratchi"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Complete the questions and short answers.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "___ you work freelance? No, ___.",
+     "answers": [
+      [
+       "Do"
+      ],
+      [
+       "I don't"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "___ your niece badly-paid? Yes, ___.",
+     "answers": [
+      [
+       "Is"
+      ],
+      [
+       "she is"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "___ Ahmad often late? Yes, ___.",
+     "answers": [
+      [
+       "Is"
+      ],
+      [
+       "he is"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Put the words in order to make questions.",
+   "questions": [
+    {
+     "type": "order",
+     "words": [
+      "do",
+      "the students",
+      "use",
+      "the internet",
+      "When"
+     ],
+     "prompt": "Make a question.",
+     "answer": "When do the students use the internet?"
+    },
+    {
+     "type": "order",
+     "words": [
+      "does",
+      "Who",
+      "work for",
+      "your friend"
+     ],
+     "prompt": "Make a question.",
+     "answer": "Who does your friend work for?"
+    },
+    {
+     "type": "order",
+     "words": [
+      "are",
+      "Why",
+      "the children",
+      "bored"
+     ],
+     "prompt": "Make a question.",
+     "answer": "Why are the children bored?"
+    }
+   ]
+  },
+  {
+   "instruction": "Complete the questions with a question word and do, does, is or are.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "A: ___ your nephew live with?\nB: My brother.",
+     "answers": [
+      [
+       "Who does"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "A: ___ she want a new phone?\nB: Her old one doesn't work.",
+     "answers": [
+      [
+       "Why does"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "A: ___ he want to go shopping?\nB: Tomorrow afternoon.",
+     "answers": [
+      [
+       "When does"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
