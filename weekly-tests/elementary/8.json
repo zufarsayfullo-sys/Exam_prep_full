@@ -1,0 +1,235 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Queue",
+   "ru": "Очередь",
+   "uz": "Navbat"
+  },
+  {
+   "en": "Lie",
+   "ru": "Лежать",
+   "uz": "Yotmoq"
+  },
+  {
+   "en": "Employee",
+   "ru": "Сотрудник",
+   "uz": "Xodim"
+  },
+  {
+   "en": "Colourful",
+   "ru": "Разноцветный",
+   "uz": "Rang-barang"
+  },
+  {
+   "en": "Guide",
+   "ru": "Гид",
+   "uz": "Gid"
+  },
+  {
+   "en": "Environment",
+   "ru": "Окружающая среда",
+   "uz": "Atrof-muhit"
+  },
+  {
+   "en": "Seat belt",
+   "ru": "Ремень безопасности",
+   "uz": "Xavfsizlik kamari"
+  },
+  {
+   "en": "Hold",
+   "ru": "Держать",
+   "uz": "Ushlamoq"
+  },
+  {
+   "en": "Rainforest",
+   "ru": "Тропический лес",
+   "uz": "Tropik o'rmon"
+  },
+  {
+   "en": "Sunrise",
+   "ru": "Восход солнца",
+   "uz": "Quyosh chiqishi"
+  },
+  {
+   "en": "Get around",
+   "ru": "Передвигаться",
+   "uz": "Aylanib yurmoq"
+  },
+  {
+   "en": "Group",
+   "ru": "Группа",
+   "uz": "Guruh"
+  },
+  {
+   "en": "Miss",
+   "ru": "Скучать (Пропускать)",
+   "uz": "Sog'inmoq"
+  },
+  {
+   "en": "Countryside",
+   "ru": "Сельская местность",
+   "uz": "Qishloq joyi"
+  },
+  {
+   "en": "Map",
+   "ru": "Карта",
+   "uz": "Xarita"
+  },
+  {
+   "en": "Helmet",
+   "ru": "Шлем",
+   "uz": "Shlem"
+  },
+  {
+   "en": "Rent",
+   "ru": "Арендовать",
+   "uz": "Ijaraga olmoq"
+  },
+  {
+   "en": "Tip",
+   "ru": "Чаевые",
+   "uz": "Choy puli"
+  },
+  {
+   "en": "A single",
+   "ru": "Билет в одну сторону",
+   "uz": "Bir tomonlama chipta"
+  },
+  {
+   "en": "Sightseeing",
+   "ru": "Достопримечательности",
+   "uz": "Diqqatga sazovor joylar"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Choose the correct answer.",
+   "questions": [
+    {
+     "type": "choose",
+     "prompt": "The museum is not free. We ___ pay to get in.",
+     "options": [
+      "Don't have to",
+      "Shouldn't",
+      "Have to"
+     ],
+     "answer": "Have to"
+    },
+    {
+     "type": "choose",
+     "prompt": "Teachers ___ wear a uniform. They can wear their own clothes.",
+     "options": [
+      "Don't have to",
+      "Should",
+      "Have to"
+     ],
+     "answer": "Don't have to"
+    },
+    {
+     "type": "choose",
+     "prompt": "She ___ take a bus to the station. It is too far to walk.",
+     "options": [
+      "Shouldn't",
+      "Has to",
+      "Doesn't have to"
+     ],
+     "answer": "Has to"
+    },
+    {
+     "type": "choose",
+     "prompt": "She isn't hungry. You ___ make dinner for her.",
+     "options": [
+      "Have to",
+      "Doesn't have to",
+      "Don't have to"
+     ],
+     "answer": "Don't have to"
+    },
+    {
+     "type": "choose",
+     "prompt": "His hair is a mess! He ___ go to the hairdresser's.",
+     "options": [
+      "Should not",
+      "Should",
+      "Doesn't have to"
+     ],
+     "answer": "Should"
+    }
+   ]
+  },
+  {
+   "instruction": "Put the words in order to make questions.",
+   "questions": [
+    {
+     "type": "order",
+     "prompt": "Make a question.",
+     "words": [
+      "lose",
+      "map",
+      "Did",
+      "your",
+      "you"
+     ],
+     "answer": "Did you lose your map?"
+    },
+    {
+     "type": "order",
+     "prompt": "Make a question.",
+     "words": [
+      "holiday",
+      "Did",
+      "go",
+      "they",
+      "on"
+     ],
+     "answer": "Did they go on holiday?"
+    },
+    {
+     "type": "order",
+     "prompt": "Make a question.",
+     "words": [
+      "fun",
+      "he",
+      "have",
+      "did"
+     ],
+     "answer": "Did he have fun?"
+    }
+   ]
+  },
+  {
+   "instruction": "Complete the sentences with take, get or have.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "Kati and Lina ___ a long time to get dressed before a party.",
+     "answers": [
+      [
+       "take",
+       "took"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "My grandmother likes to ___ a sleep after lunch in the afternoon.",
+     "answers": [
+      [
+       "have"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "I ___ hundreds of emails at work every day.",
+     "answers": [
+      [
+       "get"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
