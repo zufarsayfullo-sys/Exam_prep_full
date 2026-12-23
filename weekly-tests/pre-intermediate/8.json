@@ -1,0 +1,212 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Entrance exam",
+   "ru": "Вступительный экзамен",
+   "uz": "Kirish imtihoni"
+  },
+  {
+   "en": "Next of kin",
+   "ru": "Ближайший родственник",
+   "uz": "Eng yaqin qarindosh"
+  },
+  {
+   "en": "Qualification",
+   "ru": "Квалификация",
+   "uz": "Malaka"
+  },
+  {
+   "en": "Emotion",
+   "ru": "Эмоция",
+   "uz": "Hissiyot"
+  },
+  {
+   "en": "Strict",
+   "ru": "Строгий",
+   "uz": "Qattiqqo'l"
+  },
+  {
+   "en": "Grade",
+   "ru": "Класс (Оценка)",
+   "uz": "Sinf (Baho)"
+  },
+  {
+   "en": "Organ",
+   "ru": "Орган",
+   "uz": "A'zo"
+  },
+  {
+   "en": "Success",
+   "ru": "Успех",
+   "uz": "Muvaffaqiyat"
+  },
+  {
+   "en": "Remember",
+   "ru": "Запоминать",
+   "uz": "Eslab qolmoq"
+  },
+  {
+   "en": "Ironing",
+   "ru": "Глажка",
+   "uz": "Dazmollash"
+  },
+  {
+   "en": "Diploma",
+   "ru": "Диплом",
+   "uz": "Diplom"
+  },
+  {
+   "en": "Atmosphere",
+   "ru": "Атмосфера",
+   "uz": "Muhit"
+  },
+  {
+   "en": "Terrible",
+   "ru": "Ужасный (Бездарный)",
+   "uz": "Dahshatli"
+  },
+  {
+   "en": "Fully qualified",
+   "ru": "Высококвалифицированный",
+   "uz": "To'liq malakali"
+  },
+  {
+   "en": "Economics",
+   "ru": "Экономика",
+   "uz": "Iqtisodiyot"
+  },
+  {
+   "en": "Connection",
+   "ru": "Связь",
+   "uz": "Aloqa"
+  },
+  {
+   "en": "Imagination",
+   "ru": "Воображение",
+   "uz": "Tasavvur"
+  },
+  {
+   "en": "Achieve",
+   "ru": "Достигать",
+   "uz": "Erishmoq"
+  },
+  {
+   "en": "Solve",
+   "ru": "Решать",
+   "uz": "Yechmoq"
+  },
+  {
+   "en": "Train",
+   "ru": "Тренироваться (Учиться на)",
+   "uz": "Mashq qilmoq"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Choose the correct answer.",
+   "questions": [
+    {
+     "type": "choose",
+     "prompt": "Children ___ learn anything they want: to put on clothes, to prepare food etc.",
+     "options": [
+      "Mustn't",
+      "Don't have to",
+      "Have to",
+      "Can"
+     ],
+     "answer": "Can"
+    },
+    {
+     "type": "choose",
+     "prompt": "They ___ do any class tests, because they learn at different speeds.",
+     "options": [
+      "Have to",
+      "Can",
+      "Mustn't",
+      "Don't have to"
+     ],
+     "answer": "Don't have to"
+    },
+    {
+     "type": "choose",
+     "prompt": "The teachers ___ shout or even speak angrily.",
+     "options": [
+      "Don't have to",
+      "Have to",
+      "Mustn't",
+      "Can"
+     ],
+     "answer": "Mustn't"
+    },
+    {
+     "type": "choose",
+     "prompt": "Teachers ___ teach all the time. The children usually learn by themselves.",
+     "options": [
+      "Have to",
+      "Can",
+      "Don't have to",
+      "Mustn't"
+     ],
+     "answer": "Don't have to"
+    }
+   ]
+  },
+  {
+   "instruction": "Complete the sentences with the correct form of can / be able to.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "It's too dark to go home now, but we ___ go home in the morning. (definite)",
+     "answers": [
+      [
+       "will be able to",
+       "'ll be able to"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "I can't speak Chinese now, but I ___ in the future. (possible)",
+     "answers": [
+      [
+       "might be able to",
+       "may be able to"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "Abduqodir can take care of me now, but he ___ take care of me when I'm 90. (possible)",
+     "answers": [
+      [
+       "might not be able to",
+       "may not be able to"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Write full sentences using can / be able to.",
+   "questions": [
+    {
+     "type": "type",
+     "prompt": "Abduqodir / not / pass the exam tomorrow. (future)",
+     "answer": "Abduqodir will not be able to pass the exam tomorrow.",
+     "alternatives": [
+      "Abduqodir won't be able to pass the exam tomorrow."
+     ]
+    },
+    {
+     "type": "type",
+     "prompt": "I / learn English and care for the children. (present)",
+     "answer": "I can learn English and care for the children.",
+     "alternatives": [
+      "I am able to learn English and care for the children."
+     ]
+    }
+   ]
+  }
+ ]
+}
