@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly Tests | ExamPrep Studio</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="color-scheme" content="light"><title>Weekly Tests | ExamPrep Studio</title><style>
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#192044;background:#f5f5fc}*{box-sizing:border-box}body{margin:0}.page{max-width:640px;margin:0 auto;padding:24px 16px 60px}.brand{font-size:23px;font-weight:850;margin-bottom:22px}.brand span{color:#7238eb}.card{background:#fff;border:1px solid #e9e5f6;border-radius:24px;box-shadow:0 14px 44px #30235c0b;padding:24px;margin-bottom:16px}.tag{display:inline-block;background:#f1ebff;color:#6d34db;border-radius:40px;padding:6px 12px;font-size:12px;font-weight:750;margin:0 4px 0 0}.tag.g{background:#e3f8ea;color:#117a3d}.tag.r{background:#fde8ec;color:#bc2441}.tag.a{background:#fff3dc;color:#9a5b00}h1{font-size:27px;line-height:1.15;margin:12px 0}h3{margin:22px 0 6px}p{line-height:1.55}.m{color:#71788d}.err{color:#bc2441;min-height:20px}.state{padding:14px;border-radius:12px;background:#f5f0ff;color:#50318b;margin:12px 0}
 button{font:inherit;font-weight:750;border:0;border-radius:12px;padding:12px 16px;background:#7138e5;color:#fff;cursor:pointer;margin:4px 6px 0 0}button.s{background:#f1ebff;color:#6d34db}button:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%}
 input.ti,input.pw{width:100%;font:inherit;padding:13px;border:1px solid #d9d6e7;border-radius:12px}.gr button{width:54px;padding:12px 0}.row{padding:12px 0;border-bottom:1px solid #eee9fa}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:#71788d}
@@ -20,6 +20,20 @@ body.run #rows{flex:1;min-height:0;overflow:hidden;margin:0;padding:16px}body.ru
 input.ti{flex:1 1 260px;width:auto;padding:6px 10px;font-size:16px;border-radius:8px}.opt,.tl{padding:5px 12px;font-size:15px;margin:2px 4px 2px 0}.ln,.pool{flex-basis:100%;min-height:34px;margin:0}
 .ck{padding:5px 14px;font-size:14px;margin:0 0 0 auto}.okm{display:none}.it.good .okm{display:inline;color:#117a3d;font-weight:800;margin-left:auto}.it.lk .ck{display:none}.msg{flex-basis:100%;color:#bc2441;font-size:14px;margin:0}
 @media(min-width:900px){.lb{max-width:34px;height:38px;font-size:19px}.lab{font-size:18px}.card.tc{padding:18px 26px}h3{font-size:19px}p{font-size:16px}button{padding:10px 18px;font-size:15px}.ck{padding:6px 14px;font-size:14px}.wg{gap:2px;margin-right:9px}input.ti{font-size:17px;padding:7px 10px}.opt,.tl{font-size:16px;padding:6px 14px}}
+
+:root{color-scheme:light;-webkit-text-size-adjust:100%}body{overflow-x:hidden;touch-action:manipulation}
+.lb,.gp,input.ti{color:#192044;-webkit-text-fill-color:#192044;caret-color:#7138e5;background:#fff}.gp{background:#f5f0ff}
+.lb{flex:none;width:min(34px,calc((100vw - 84px)/var(--n,10) - 3px));max-width:none;height:42px;font-size:16px}.wg{max-width:100%}
+.hdr{position:sticky;top:0;z-index:4;background:#f5f5fc;padding:8px 0 4px}.hdr .top{margin-bottom:8px}.hdr .pb{margin-bottom:0}
+body.stu{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden}
+body.stu .page{max-width:640px;height:100vh;height:100dvh;padding:0 14px;display:flex;flex-direction:column}
+body.stu .brand{font-size:16px;margin:10px 0 2px}
+body.stu #app{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:40vh}
+body.stu .card.tc{padding:8px 12px;margin-bottom:12px}body.stu .wl{display:block}
+body.stu .it{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;min-height:36vh;min-height:36dvh;padding:14px 12px}
+body.stu .lab{width:100%;font-size:19px;line-height:1.5;overflow-wrap:anywhere}body.stu .wr{width:100%}body.stu .gp{font-size:17px;max-width:100%}
+body.stu input.ti{width:100%;flex:none;font-size:16px;padding:12px}
+body.stu .ck{margin:4px 0 0;align-self:flex-start;padding:10px 28px;font-size:16px}body.stu .it.good .okm{position:absolute;right:12px;top:12px;margin:0}body.stu .msg{width:100%}
 </style></head><body><main class="page"><header class="brand">✦ ExamPrep <span>Studio</span></header><div id="app"></div></main><div id="lock" class="ov hidden"><div class="card"><h1>Quiz blocked</h1><p>You left the page. Ask your teacher to unblock you.</p></div></div><script>
 const SB='https://dfepopppcggzecdxexeh.supabase.co',KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmZXBvcHBwY2dnemVjZHhleGVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MDY5ODcsImV4cCI6MjEwOTA4Mjk4N30.yNIrIx4jST4zDjqs0TZ56tDEl8NRQOGrJyxmfRnKBDo";
 const LEVELS=[["beginner","Beginner"],["elementary","Elementary"],["intermediate","Intermediate"],["pre-intermediate","Pre-Intermediate"],["upper-intermediate","Upper-Intermediate"]];
@@ -54,8 +68,9 @@ const letters=s=>String(s).toLowerCase().replace(/[^\p{L}]/gu,''),norm=s=>String
 const val=it=>{const v=ans[it.id]||'';return it.type==='order'?v.split(',').filter(x=>x!=='').map(i=>it.words[i]).join(' '):v};
 const gv=it=>{try{return JSON.parse(ans[it.id]||'[]')}catch{return[]}},blank=it=>it.k==='w'?!letters(val(it)):it.type==='gaps'?(a=>a.length<it.answers.length||a.some(x=>!String(x).trim()))(gv(it)):!val(it).trim();
 const ok=it=>{if(it.type==='gaps'){const a=gv(it);return it.answers.every((alts,k)=>[].concat(alts).some(x=>norm(x)===norm(a[k]||'')))}const v=val(it);return it.k==='w'?letters(v)===letters(it.en):[it.answer,...(it.alternatives||[])].some(a=>norm(a)===norm(v))};
-const dk=()=>'wk_d_'+P.playerId+'_'+phase,sv=()=>{localStorage[dk()]=JSON.stringify(ans)},cur=()=>IT.find(x=>x.id===Q[0]),card=h=>{app.innerHTML=`<section class="card tc">${h}</section>`;scrollTo(0,0)};
-function studentInit(){try{P=JSON.parse(sessionStorage.wk_player||'null');if(!P||P.code!==JOIN)throw 0}catch{app.innerHTML=`<section class="card"><h1>Join first</h1><p class="m">Open the student board and enter your name.</p><a href="../student.html">Student board</a></section>`;return}
+const dk=()=>'wk_d_'+P.playerId+'_'+phase,sv=()=>{localStorage[dk()]=JSON.stringify(ans)},cur=()=>IT.find(x=>x.id===Q[0]),card=h=>{app.innerHTML=`<section class="card tc">${h}</section>`;top0()};
+const top0=()=>{app.scrollTop=0;scrollTo(0,0)};
+function studentInit(){document.body.classList.add('stu');addEventListener('gesturestart',e=>e.preventDefault());try{P=JSON.parse(sessionStorage.wk_player||'null');if(!P||P.code!==JOIN)throw 0}catch{app.innerHTML=`<section class="card"><h1>Join first</h1><p class="m">Open the student board and enter your name.</p><a href="../student.html">Student board</a></section>`;return}
 poll=setInterval(tick,2500);tick()}
 async function tick(){let s;try{s=await rpc('wk_state',{p_player:P.playerId})}catch{return}st=s;L=s.lang||L;$('lock').classList.toggle('hidden',!(s.locked&&built&&phase!=='done'&&phase!=='p'));
 if(s.status==='closed'&&!built)return app.innerHTML=`<section class="card"><h1>Session closed</h1><p class="m">Your teacher closed this session.</p></section>`;
@@ -63,7 +78,7 @@ if(!s.lang||(s.status==='waiting'&&!built)){const k='l'+(s.lang||'-')+s.status;i
 if(!built){try{J=await(await fetch(s.path,{cache:'no-store'})).json()}catch{return}IT=[...J.words.map((w,i)=>({id:'w'+i,k:'w',en:w.en,t:w})),...J.grammar.flatMap((x,si)=>x.questions.map((q,qi)=>({...q,id:q.id||`g${si}.${qi}`,k:'g',si})))];startTest(s)}}
 function lobby(s){const running=s.status==='running';app.innerHTML=`<section class="card tc"><span class="tag">${esc(s.name)}</span><h1>${s.lang?'Waiting for your teacher':'Choose your language'}</h1><p class="m">${s.lang?'The test starts when your teacher presses Start.':'You will see the words in this language.'}</p><button data-g="ru" class="${s.lang==='ru'?'':'s'}">Русский</button><button data-g="uz" class="${s.lang==='uz'?'':'s'}">Oʻzbekcha</button>${running&&!s.lang?'<p class="state">The test has started. Choose a language to begin.</p>':''}</section>`;
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{try{await rpc('wk_lang',{p_player:P.playerId,p_lang:b.dataset.g});tick()}catch{}})}
-const boxes=en=>{let h='',g='';const f=()=>{if(g)h+=`<div class="wg">${g}</div>`;g=''};for(const c of en){if(c===' ')f();else if(/\p{L}/u.test(c))g+='<input class="lb" maxlength="2" autocomplete="off" autocapitalize="none" spellcheck="false">';else g+=`<span class="fx">${esc(c)}</span>`}f();return h};
+const boxes=en=>{let h='',g='',k=0;const f=()=>{if(g)h+=`<div class="wg" style="--n:${k}">${g}</div>`;g='';k=0};for(const c of en){if(c===' ')f();else{k++;if(/\p{L}/u.test(c))g+='<input class="lb" maxlength="2" autocomplete="off" autocapitalize="none" spellcheck="false">';else g+=`<span class="fx">${esc(c)}</span>`}}f();return h};
 function startTest(s,fresh){built=true;fin=false;phase=fresh?'p':s.state==='ready'?'done':'a1';ans={};done={};
 if(phase==='a1'){try{ans=JSON.parse(localStorage[dk()]||'{}');done=JSON.parse(localStorage['wk_c_'+P.playerId]||'{}')}catch{}}
 if(phase==='done')return result(s.fin,s.fint);draw()}
@@ -75,9 +90,9 @@ if(it.type==='gaps')return `${o}${lab(gapsHtml(it))}${ck}</div>`;
 if(it.type==='choose')return `${o}${lab(esc(it.prompt))}<span>${it.options.map(x=>`<button type="button" class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</span>${ck}</div>`;
 if(it.type==='order')return `${o}${lab(esc(it.prompt))}<div class="ln"></div><div class="pool"></div>${ck}</div>`;
 return `${o}${lab(esc(it.prompt))}<input class="ti" autocomplete="off" autocapitalize="none" spellcheck="false">${ck}</div>`}
-function draw(){let h=`<section class="card tc wide"><div class="top"><span class="tag">${esc(st.name)}</span><span class="tag" id="cnt"></span></div><div class="pb"><i id="pbar"></i></div>${phase==='p'?'<div class="state">Practice mode: your score does not change.</div>':''}<h3>Words</h3><p class="m">Write each word in English and press Check. Fix any red answer.</p><div class="wl">${IT.filter(i=>i.k==='w').map((it,i)=>row(it,i+1)).join('')}</div></section>`;
+function draw(){let h=`<div class="hdr"><div class="top"><span class="tag">${esc(st.name)}</span><span class="tag" id="cnt"></span></div><div class="pb"><i id="pbar"></i></div></div><section class="card tc wide">${phase==='p'?'<div class="state">Practice mode: your score does not change.</div>':''}<h3>Words</h3><p class="m">Write each word in English and press Check. Fix any red answer.</p><div class="wl">${IT.filter(i=>i.k==='w').map((it,i)=>row(it,i+1)).join('')}</div></section>`;
 J.grammar.forEach((sc,si)=>{h+=`<section class="card tc wide"><h3>${esc(sc.instruction)}</h3>${sc.example?`<p class="ex">Example: ${esc(sc.example.prompt)} → <b>${esc(sc.example.answer)}</b></p>`:''}${IT.filter(i=>i.k==='g'&&i.si===si).map((it,qi)=>row(it,qi+1)).join('')}</section>`});
-app.innerHTML=h;scrollTo(0,0);IT.forEach(it=>{bind(it);const el=document.querySelector(`[data-id="${it.id}"]`);el.querySelector('.ck').onclick=()=>chk(it);if(done[it.id])good(el)});upd()}
+app.innerHTML=h;top0();IT.forEach(it=>{bind(it);const el=document.querySelector(`[data-id="${it.id}"]`);el.querySelector('.ck').onclick=()=>chk(it);if(done[it.id])good(el)});upd()}
 const good=el=>{el.classList.remove('bad');el.classList.add('good','lk');el.querySelectorAll('input').forEach(i=>i.readOnly=true);el.querySelectorAll('button:not(.ck)').forEach(b=>b.disabled=true);const m=el.querySelector('.msg');if(m)m.remove()};
 function chk(it){if(done[it.id])return;const el=document.querySelector(`[data-id="${it.id}"]`),say=t=>{let m=el.querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';el.append(m)}m.textContent=t};
 if(blank(it)){say('Write an answer first.');return}

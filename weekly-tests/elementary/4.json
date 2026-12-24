@@ -1,0 +1,230 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Instructions",
+   "ru": "Инструкции",
+   "uz": "Ko'rsatmalar"
+  },
+  {
+   "en": "Cheap",
+   "ru": "Дешёвый",
+   "uz": "Arzon"
+  },
+  {
+   "en": "Library",
+   "ru": "Библиотека",
+   "uz": "Kutubxona"
+  },
+  {
+   "en": "Building",
+   "ru": "Здание",
+   "uz": "Bino"
+  },
+  {
+   "en": "Fridge",
+   "ru": "Холодильник",
+   "uz": "Muzlatgich"
+  },
+  {
+   "en": "Temple",
+   "ru": "Храм",
+   "uz": "Ibodatxona"
+  },
+  {
+   "en": "Above",
+   "ru": "Над (Выше)",
+   "uz": "Tepasida"
+  },
+  {
+   "en": "Armchair",
+   "ru": "Кресло",
+   "uz": "Kursi"
+  },
+  {
+   "en": "Launderette",
+   "ru": "Прачечная самообслуживания",
+   "uz": "Kir yuvish shahobchasi"
+  },
+  {
+   "en": "Scarf",
+   "ru": "Шарф",
+   "uz": "Sharf"
+  },
+  {
+   "en": "Between",
+   "ru": "Между",
+   "uz": "Orasida"
+  },
+  {
+   "en": "Sink",
+   "ru": "Раковина",
+   "uz": "Rakovina"
+  },
+  {
+   "en": "Chemist",
+   "ru": "Аптекарь (Фармацевт)",
+   "uz": "Dorixonachi"
+  },
+  {
+   "en": "Terrible",
+   "ru": "Ужасный",
+   "uz": "Juda yomon"
+  },
+  {
+   "en": "Organized",
+   "ru": "Организованный",
+   "uz": "Tartibli"
+  },
+  {
+   "en": "Furniture",
+   "ru": "Мебель",
+   "uz": "Mebel"
+  },
+  {
+   "en": "Kitchen",
+   "ru": "Кухня",
+   "uz": "Oshxona"
+  },
+  {
+   "en": "Housemate",
+   "ru": "Сосед по дому",
+   "uz": "Xonadosh"
+  },
+  {
+   "en": "Behind",
+   "ru": "Позади (За)",
+   "uz": "Orqasida"
+  },
+  {
+   "en": "Underground",
+   "ru": "Метро (Подземка)",
+   "uz": "Yer osti"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Complete the sentences with the positive, negative or question form of there is / there are.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "___ any trees in your garden?",
+     "answers": [
+      [
+       "Are there"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "___ a kitchen and two bathrooms in my flat.",
+     "answers": [
+      [
+       "There is",
+       "There's"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "___ any trains in my country.",
+     "answers": [
+      [
+       "There aren't",
+       "There are not"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Choose the correct article: the / a / an / no article.",
+   "questions": [
+    {
+     "type": "choose",
+     "prompt": "What's that? It is ___ umbrella.",
+     "options": [
+      "the",
+      "an",
+      "– (no article)"
+     ],
+     "answer": "an"
+    },
+    {
+     "type": "choose",
+     "prompt": "What's his job? He is ___ journalist.",
+     "options": [
+      "the",
+      "a",
+      "– (no article)"
+     ],
+     "answer": "a"
+    },
+    {
+     "type": "choose",
+     "prompt": "There is not ___ office here.",
+     "options": [
+      "the",
+      "an",
+      "– (no article)"
+     ],
+     "answer": "an"
+    },
+    {
+     "type": "choose",
+     "prompt": "We live in ___ UK.",
+     "options": [
+      "the",
+      "an",
+      "– (no article)"
+     ],
+     "answer": "the"
+    },
+    {
+     "type": "choose",
+     "prompt": "I have got ___ three bedrooms.",
+     "options": [
+      "the",
+      "a",
+      "– (no article)"
+     ],
+     "answer": "– (no article)"
+    }
+   ]
+  },
+  {
+   "instruction": "Write positive or negative short answers.",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "Are there any nice beaches on the island?\n___ (+)",
+     "answers": [
+      [
+       "Yes, there are"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "Is there a theatre in your town?\n___ (-)",
+     "answers": [
+      [
+       "No, there isn't",
+       "No, there is not"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "Are there any hotels?\n___ (-)",
+     "answers": [
+      [
+       "No, there aren't",
+       "No, there are not"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
