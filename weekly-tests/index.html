@@ -28,9 +28,9 @@ input.ti{flex:1 1 260px;width:auto;padding:6px 10px;font-size:16px;border-radius
 body.stu{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden}
 body.stu .page{max-width:640px;height:100vh;height:100dvh;padding:0 14px;display:flex;flex-direction:column}
 body.stu .brand{font-size:16px;margin:10px 0 2px}
-body.stu #app{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:40vh}
+body.stu #app{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--vh,740px)*.4)}
 body.stu .card.tc{padding:8px 12px;margin-bottom:12px}body.stu .wl{display:block}
-body.stu .it{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;min-height:36vh;min-height:36dvh;padding:14px 12px}
+body.stu .it{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;min-height:calc(var(--vh,740px)*.36);padding:14px 12px}
 body.stu .lab{width:100%;font-size:19px;line-height:1.5;overflow-wrap:anywhere}body.stu .wr{width:100%}body.stu .gp{font-size:17px;max-width:100%}
 body.stu input.ti{width:100%;flex:none;font-size:16px;padding:12px}
 body.stu .ck{margin:4px 0 0;align-self:flex-start;padding:10px 28px;font-size:16px}body.stu .it.good .okm{position:absolute;right:12px;top:12px;margin:0}body.stu .msg{width:100%}
@@ -70,7 +70,7 @@ const gv=it=>{try{return JSON.parse(ans[it.id]||'[]')}catch{return[]}},blank=it=
 const ok=it=>{if(it.type==='gaps'){const a=gv(it);return it.answers.every((alts,k)=>[].concat(alts).some(x=>norm(x)===norm(a[k]||'')))}const v=val(it);return it.k==='w'?letters(v)===letters(it.en):[it.answer,...(it.alternatives||[])].some(a=>norm(a)===norm(v))};
 const dk=()=>'wk_d_'+P.playerId+'_'+phase,sv=()=>{localStorage[dk()]=JSON.stringify(ans)},cur=()=>IT.find(x=>x.id===Q[0]),card=h=>{app.innerHTML=`<section class="card tc">${h}</section>`;top0()};
 const top0=()=>{app.scrollTop=0;scrollTo(0,0)};
-function studentInit(){document.body.classList.add('stu');addEventListener('gesturestart',e=>e.preventDefault());try{P=JSON.parse(sessionStorage.wk_player||'null');if(!P||P.code!==JOIN)throw 0}catch{app.innerHTML=`<section class="card"><h1>Join first</h1><p class="m">Open the student board and enter your name.</p><a href="../student.html">Student board</a></section>`;return}
+function studentInit(){document.body.classList.add('stu');let w0=innerWidth;const setVh=()=>document.documentElement.style.setProperty('--vh',innerHeight+'px');setVh();addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;setVh()}});addEventListener('gesturestart',e=>e.preventDefault());try{P=JSON.parse(sessionStorage.wk_player||'null');if(!P||P.code!==JOIN)throw 0}catch{app.innerHTML=`<section class="card"><h1>Join first</h1><p class="m">Open the student board and enter your name.</p><a href="../student.html">Student board</a></section>`;return}
 poll=setInterval(tick,2500);tick()}
 async function tick(){let s;try{s=await rpc('wk_state',{p_player:P.playerId})}catch{return}st=s;L=s.lang||L;$('lock').classList.toggle('hidden',!(s.locked&&built&&phase!=='done'&&phase!=='p'));
 if(s.status==='closed'&&!built)return app.innerHTML=`<section class="card"><h1>Session closed</h1><p class="m">Your teacher closed this session.</p></section>`;
