@@ -19,7 +19,7 @@ const choose=(s,attr,val)=>{const g=groups.filter(x=>x.level===s.level);return g
 // Average speaking score of a group, from all its answered questions.
 const groupAvg=m=>{const n=m.reduce((t,s)=>t+ +s.answered,0);return n?(m.reduce((t,s)=>t+(+s.avg||0)*s.answered,0)/n).toFixed(1).replace('.0',''):null};
 const badge=l=>`<span class="sp-l">${LV[l]}</span>`;
-function row(s,showLevel){return `<div class="sp-row"><button class="sp-st" data-st="${s.id}"><span><b>${esc(s.name)}</b><small>${showLevel?LV[s.level]+' · ':''}${s.cards}/10 cards · ${s.answered}/80 questions${s.avg!=null?' · average '+s.avg+'/25':''}${s.last?' · last answer '+new Date(s.last).toLocaleDateString():''}</small></span>${+s.flags?`<em>${s.flags} not accepted</em>`:''}<i>See results ›</i></button>${SUP?'':choose(s,'data-mv',s.group)}</div>`}
+function row(s,showLevel){return `<div class="sp-row"><button class="sp-st" data-st="${s.id}"><span><b>${esc(s.name)}</b><small>${showLevel?LV[s.level]+' · ':''}${s.cards}/10 cards · ${s.answered}/80 questions${s.avg!=null?' · average '+s.avg+'/25':''}${+s.points?' · ⭐ '+s.points+' this week':''}${+s.streak?' · 🔥 '+s.streak+(s.streak===1?' day':' days'):''}${s.last?' · last answer '+new Date(s.last).toLocaleDateString():''}</small></span>${+s.flags?`<em>${s.flags} not accepted</em>`:''}<i>See results ›</i></button>${SUP?'':choose(s,'data-mv',s.group)}</div>`}
 function draw(force){
  const pend=SUP?[]:list.filter(s=>s.status==='pending'),done=list.filter(s=>s.status==='approved'),order=Object.keys(LV),mine=[...groups].sort((a,b)=>order.indexOf(a.level)-order.indexOf(b.level)||a.name.localeCompare(b.name)),free=done.filter(s=>!mine.some(g=>g.id===s.group));
  if(count)count.textContent=pend.length?pend.length+' waiting':'';
