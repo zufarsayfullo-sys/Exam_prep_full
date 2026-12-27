@@ -68,7 +68,7 @@
 <div id="questions"></div>
 <section class="key" id="key"><h3>Answer Key</h3><div class="key-list" id="answers"></div></section>
 </article>
-</section><section id="speakingView" class="hidden"><iframe id="speakingFrame" title="Speaking results" allow="autoplay" data-src="speaking/results.html?embed=1"></iframe></section></div><script>function openSettings(){alert('Quiz Bank Settings will be connected when the question editor is developed.')}
+</section><section id="speakingView" class="hidden"><iframe id="speakingFrame" title="Speaking results" allow="autoplay" data-src="speaking/results.html?embed=1&amp;v=7"></iframe></section></div><script>function openSettings(){alert('Quiz Bank Settings will be connected when the question editor is developed.')}
 function switchView(view){if(view===true)view='print';if(view===false||!view)view='students';const g=id=>document.getElementById(id);g('dashboard').classList.toggle('hidden',view!=='students');g('printView').classList.toggle('hidden',view!=='print');g('speakingView').classList.toggle('hidden',view!=='speaking');g('studentsTab').setAttribute('aria-selected',String(view==='students'));g('printTab').setAttribute('aria-selected',String(view==='print'));g('speakingTab').setAttribute('aria-selected',String(view==='speaking'));g('refresh').classList.toggle('hidden',view!=='students');if(view==='speaking'){const f=g('speakingFrame');if(!f.getAttribute('src'))f.src=f.dataset.src}document.querySelector('.detail')?.remove()} document.getElementById('studentsTab').onclick=()=>switchView('students');document.getElementById('printTab').onclick=()=>switchView('print');document.getElementById('speakingTab').onclick=()=>switchView('speaking');
 </script><script>
 (()=>{
