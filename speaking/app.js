@@ -25,24 +25,40 @@ async function start(){
     if(s.status==='pending'){waitPage(s);poll=setTimeout(start,4000);return}
     load(s);
     if(!data||data.level!==s.level){const r=await fetch('content/'+s.level+'.json',{cache:'no-cache'});if(!r.ok)throw Error('Cannot load the questions');data=await r.json()}
+    if(!s.group){const g=(await rpc('sp_groups_list',{p_token:null})).filter(x=>x.level===s.level);if(g.length)return groupPage(g)}
     home();
   }catch(e){page(`<section class="card"><h1>Connection problem</h1><p class="err" role="alert">${esc(e.message)}</p><button id="re">Try again</button></section>`);$('re').onclick=start}
 }
+// One choice from the teacher's groups.
+const groupButtons=g=>g.map(x=>`<button type="button" data-g="${x.id}" aria-pressed="false">${esc(x.name)}</button>`).join('');
+function onGroup(el,f){el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('e').textContent='';f(b.dataset.g)})}
+function groupPage(g){
+  let gr='';
+  page(`<section class="card"><span class="tag">${esc(data.title)}</span><h1>Choose your group</h1><p class="m">Choose the group you study in. Only your teacher can change it later.</p><div class="lv" id="gs" role="group" aria-label="Your group">${groupButtons(g)}</div><button class="wide" id="go">Continue</button><p class="err" id="e" role="alert"></p></section>`);
+  onGroup($('gs'),x=>gr=x);
+  $('go').onclick=async()=>{if(!gr){$('e').textContent='Choose your group.';return}$('go').disabled=true;try{await rpc('sp_choose_group',{p_id:id,p_group:gr});start()}catch(x){$('e').textContent=x.message;$('go').disabled=false}};
+}
 function joinPage(msg=''){
-  let lv='';
-  page(`<section class="card"><span class="tag">Speaking practice</span><h1>Join speaking practice</h1><p class="m">Your teacher confirms you one time. After that you can practise whenever you want on this device.</p><form id="f"><label for="nm">Your full name</label><input id="nm" minlength="2" maxlength="80" required autocomplete="name" placeholder="e.g. Ali Karimov"><label id="ll">Your level</label><div class="lv" role="group" aria-labelledby="ll">${LEVELS.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('')}</div><button class="wide" id="go">Send to teacher</button></form><p class="err" id="e" role="alert">${esc(msg)}</p></section>`);
-  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lv=b.dataset.l;app.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('f').onsubmit=async e=>{e.preventDefault();if(!lv){$('e').textContent='Choose your level.';return}$('go').disabled=true;try{const r=await rpc('sp_join',{p_name:$('nm').value,p_level:lv});id=r.id;localStorage.setItem('sp_id',id);start()}catch(x){$('e').textContent=x.message;$('go').disabled=false}};
+  let lv='',gr='',groups=null;
+  page(`<section class="card"><span class="tag">Speaking practice</span><h1>Join speaking practice</h1><p class="m">Your teacher confirms you one time. After that you can practise whenever you want on this device.</p><form id="f"><label for="nm">Your full name</label><input id="nm" minlength="2" maxlength="80" required autocomplete="name" placeholder="e.g. Ali Karimov"><label id="ll">Your level</label><div class="lv" role="group" aria-labelledby="ll">${LEVELS.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('')}</div><div id="gb"></div><button class="wide" id="go">Send to teacher</button></form><p class="err" id="e" role="alert">${esc(msg)}</p></section>`);
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lv=b.dataset.l;app.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));showGroups()});
+  // A level without groups lets the student join; they choose when the teacher makes groups.
+  const showGroups=async()=>{
+    const l=lv,gb=$('gb');gr='';groups=null;gb.innerHTML='<p class="m">Loading groups…</p>';$('e').textContent='';
+    try{const g=(await rpc('sp_groups_list',{p_token:null})).filter(x=>x.level===l);if(lv!==l||!gb.isConnected)return;groups=g;gb.innerHTML=g.length?`<label id="gl">Your group</label><div class="lv" role="group" aria-labelledby="gl">${groupButtons(g)}</div>`:'';onGroup(gb,x=>gr=x)}
+    catch(x){if(lv===l&&gb.isConnected){gb.innerHTML='';$('e').textContent=x.message+'. Choose your level again.'}}
+  };
+  $('f').onsubmit=async e=>{e.preventDefault();if(!lv){$('e').textContent='Choose your level.';return}if(!groups){$('e').textContent='The groups are still loading. Try again in a moment.';return}if(groups.length&&!gr){$('e').textContent='Choose your group.';return}$('go').disabled=true;try{const r=await rpc('sp_join',{p_name:$('nm').value,p_level:lv,...(gr&&{p_group:gr})});id=r.id;localStorage.setItem('sp_id',id);start()}catch(x){$('go').disabled=false;if(/group/i.test(x.message))await showGroups();$('e').textContent=x.message}};
 }
 function waitPage(s){
   if($('wait'))return;
-  page(`<section class="card" id="wait"><span class="tag">${esc(LEVELS.find(l=>l[0]===s.level)[1])}</span><h1>Waiting for your teacher</h1><div class="state">${esc(s.name)}, your teacher needs to confirm you. This page opens by itself.</div><button class="s" id="ch">Change name or level</button></section>`);
+  page(`<section class="card" id="wait"><span class="tag">${esc(LEVELS.find(l=>l[0]===s.level)[1])}</span><h1>Waiting for your teacher</h1><div class="state">${esc(s.name)}, your teacher needs to confirm you. This page opens by itself.</div><button class="s" id="ch">Change name, level or group</button></section>`);
   $('ch').onclick=()=>{clearTimeout(poll);localStorage.removeItem('sp_id');id=null;joinPage()};
 }
 
 /* ---------- cards and questions ---------- */
 function home(){
-  page(`<section class="card"><span class="tag">${esc(data.title)}</span><h1>Hello, ${esc(me.name)}!</h1><p class="m">Finish the cards in order. You need ${PASS}% to open the next card. Words and speaking both count.</p></section><div class="cards">${data.cards.map((c,i)=>{const o=cardOpen(i),f=cardInfo(i);return `<button class="cd${f.done?' done':o?' now':''}" data-c="${i}" ${o?'':'disabled'}><b>${esc(c.name)}${o?'':' 🔒'}</b><small>${f.done?'Finished · '+f.pct+'%':o?f.pct+'% · '+f.n+'/8 questions':'Locked'}</small><div class="pb"><i style="width:${f.pct}%"></i></div></button>`}).join('')}</div>`);
+  page(`<section class="card"><span class="tag">${esc(data.title)}${me.group?' · '+esc(me.group):''}</span><h1>Hello, ${esc(me.name)}!</h1><p class="m">Finish the cards in order. You need ${PASS}% to open the next card. Words and speaking both count.</p></section><div class="cards">${data.cards.map((c,i)=>{const o=cardOpen(i),f=cardInfo(i);return `<button class="cd${f.done?' done':o?' now':''}" data-c="${i}" ${o?'':'disabled'}><b>${esc(c.name)}${o?'':' 🔒'}</b><small>${f.done?'Finished · '+f.pct+'%':o?f.pct+'% · '+f.n+'/8 questions':'Locked'}</small><div class="pb"><i style="width:${f.pct}%"></i></div></button>`}).join('')}</div>`);
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cardPage(+b.dataset.c));
 }
 function cardPage(c){
