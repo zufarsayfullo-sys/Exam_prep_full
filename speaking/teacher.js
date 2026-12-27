@@ -59,5 +59,5 @@ async function student(id,card){
  }catch(e){open=null;fail(e)}
 }
 $('spToggle')?.addEventListener('click',()=>{const b=$('spBody'),h=!b.hidden;b.hidden=h;$('spToggle').setAttribute('aria-expanded',String(!h));$('spChevron').textContent=h?'⌄':'⌃'});
-refresh();setInterval(()=>{if(!document.hidden&&!$('spBody')?.hidden)refresh()},5000);
+refresh();setInterval(()=>{if(!document.hidden&&!(window.frameElement&&!window.frameElement.offsetParent)&&!$('spBody')?.hidden)refresh()},5000);
 })();

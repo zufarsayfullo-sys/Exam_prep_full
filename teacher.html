@@ -124,7 +124,7 @@ main{width:min(1180px,calc(100% - 32px));margin:18px auto 22px}.intro{margin-bot
 
  <!-- NEW: HEADER CHAT -->
 
- <a class="header-chat" href="chat.html?teacher=1">
+ <a class="header-chat" data-chat href="chat.html?teacher=1">
 
   <svg class="chat-icon"
    viewBox="0 0 24 24"
@@ -361,7 +361,7 @@ main{width:min(1180px,calc(100% - 32px));margin:18px auto 22px}.intro{margin-bot
 
  <!-- NEW: CHAT SHORTCUT -->
 
- <a class="shortcut chat-shortcut"
+ <a class="shortcut chat-shortcut" data-chat
   href="chat.html?teacher=1">
 
   <span class="icon" aria-hidden="true">
@@ -532,6 +532,7 @@ load(lv[0]);
 </script>
 
 <script src="speaking/teacher.js"></script>
+<script src="chat-window.js"></script>
 
 <!-- ======================================
      NEW: CHAT UNREAD NOTIFICATION SYSTEM
