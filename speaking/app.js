@@ -96,40 +96,56 @@ function watch(c,q){
 }
 
 /* ---------- 4. speak ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function stopRec(){if(rec){const r=rec;rec=null;r.off=true;clearInterval(r.tm);try{r.sr.abort()}catch{}}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){const f=rec.cancel;stopRec();f('You left this page, so the recording was cancelled. Stay here while you speak.')}});
-function speak(c,q,msg=''){
-  if(!SR){frame(c,q,3,`<div class="state">This browser cannot hear you. Open this page in <b>Google Chrome</b> (not inside Telegram) and allow the microphone.</div>`);return}
-  frame(c,q,3,`<p class="m">Use the new words and talk about your own life. Do not read from another app: AI answers are not accepted.</p><p>${data.cards[c].q[q].words.map(w=>`<span class="tag">${esc(w.w)}</span>`).join(' ')}</p><button class="mic" id="mic">Start</button><p class="m" id="tm" style="text-align:center">Press Start and speak</p><div class="said" id="said"><span class="m">Your words will appear here.</span></div><p class="err" id="e" role="alert">${esc(msg)}</p><div class="two" id="act" hidden><button class="s" id="ag">Record again</button><button id="sd">Send answer</button></div>`);
-  $('said').oncopy=e=>e.preventDefault();
-  $('mic').onclick=()=>rec?finish():begin();
-  let text='',secs=0;
-  const begin=()=>{
-    text='';$('e').textContent='';$('act').hidden=true;$('said').textContent='';$('mic').textContent='Stop';$('mic').classList.add('rec');try{speechSynthesis.cancel()}catch{}
-    const R=rec={t0:Date.now(),live:'',cancel:m=>speak(c,q,m)};
-    // One phrase per session, restarted automatically: long sessions repeat words on Android.
-    const listen=()=>{
-      const sr=R.sr=new SR();sr.lang='en-US';sr.interimResults=true;sr.continuous=false;sr.maxAlternatives=1;let fin='';
-      sr.onresult=e=>{fin='';let tmp='';for(const r of e.results){if(r.isFinal)fin+=r[0].transcript+' ';else tmp+=r[0].transcript}R.live=fin+tmp;if(!R.off)$('said').textContent=(text+' '+R.live).trim()};
-      sr.onerror=e=>{if(R.off)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopRec();speak(c,q,'Allow the microphone in your browser, then press Start again.')}else if(e.error==='network'||e.error==='audio-capture'||e.error==='language-not-supported'){stopRec();speak(c,q,e.error==='audio-capture'?'No microphone was found.':'Speech recognition does not work right now. Check your internet or use Google Chrome.')}};
-      sr.onend=()=>{if(R.off)return;text=(text+' '+R.live).trim();R.live='';if(R.stop)done();else setTimeout(()=>{if(!R.off&&!R.stop)listen();else if(!R.off)done()},120)};
-      try{sr.start()}catch{stopRec();speak(c,q,'The microphone could not start. Try again.')}
-    };
-    const done=()=>{if(rec!==R)return;clearInterval(R.tm);secs=Math.round((Date.now()-R.t0)/1000);R.off=true;rec=null;$('mic').hidden=true;$('said').textContent=text;$('tm').textContent=text?'Check your answer, then send it.':'';if(!text){speak(c,q,'We could not hear you. Speak a little louder.');return}$('act').hidden=false;$('ag').onclick=()=>speak(c,q);$('sd').onclick=()=>send(c,q,text,secs)};
-    R.done=done;
-    R.tm=setInterval(()=>{const s=Math.floor((Date.now()-R.t0)/1000);$('tm').textContent=`Listening… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>=150)finish()},500);
-    listen();
-  };
-  const finish=()=>{const R=rec;if(!R||R.stop)return;R.stop=true;$('mic').disabled=true;$('tm').textContent='One moment…';try{R.sr.stop()}catch{}setTimeout(()=>{if(rec===R&&!R.off){text=(text+' '+R.live).trim();R.live='';R.done()}},1800)};
+// The page records the voice. The server saves it, turns it into text and scores it.
+const LIMIT=115,canRecord=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.OfflineAudioContext);
+function stopRec(){if(rec){const r=rec;rec=null;r.off=true;clearInterval(r.tm);try{r.mr?.stop()}catch{}r.stream?.getTracks().forEach(t=>t.stop())}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec&&rec.mr){const f=rec.cancel;stopRec();f('You left this page, so the recording was cancelled. Stay here while you speak.')}});
+// 16 kHz mono WAV for speech recognition.
+async function toWav(blob){
+  const b=await new OfflineAudioContext(1,1,16000).decodeAudioData(await blob.arrayBuffer()),s=b.getChannelData(0),d=new DataView(new ArrayBuffer(44+s.length*2));let peak=0;
+  const w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');d.setUint32(4,36+s.length*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,s.length*2,true);
+  for(let i=0;i<s.length;i++){const v=Math.max(-1,Math.min(1,s[i]));if(Math.abs(v)>peak)peak=Math.abs(v);d.setInt16(44+i*2,v*32767,true)}
+  return{wav:new Blob([d],{type:'audio/wav'}),peak,secs:b.duration};
 }
-async function send(c,q,text,secs){
-  $('sd').disabled=$('ag').disabled=true;$('sd').textContent='Checking…';$('e').textContent='';
-  let o;try{const r=await fetch(SB+'/functions/v1/speaking-grade',{method:'POST',headers,body:JSON.stringify({id,card:c,q,transcript:text,seconds:secs})});o=await r.json().catch(()=>({}));if(!r.ok)throw Error(o.error||'The answer checker is not available. Please tell your teacher.')}
-  catch(e){if($('sd')){$('e').textContent=e.message;$('sd').disabled=$('ag').disabled=false;$('sd').textContent='Send again'}return}
-  if(!o.accepted){frame(c,q,3,`<div class="state"><b>${o.reason==='short'?'Say a little more':'Answer not accepted'}</b><p>${esc(o.message)}</p></div><button class="wide" id="nx">Try again</button>`);$('nx').onclick=()=>speak(c,q);return}
-  const was=cardInfo(c).done,x=at(c,q);P[c+'.'+q]={...x,b:Math.max(x.b||0,o.total)};const f=cardInfo(c),last=q===7;
-  frame(c,q,3,`<div class="score">${o.total}/${MAX}</div><div class="sc"><div><b>${o.task}/10</b>Task</div><div><b>${o.grammar}/10</b>Grammar</div><div><b>${o.lexical}/5</b>Vocabulary</div></div><p>${esc(o.feedback)}</p>${o.mistakes.length?`<h2>Fix these</h2>${o.mistakes.map(m=>`<p><s>${esc(m.said)}</s> → <b>${esc(m.better)}</b></p>`).join('')}`:''}${o.better?`<details><summary>Your answer, corrected</summary><p>${esc(o.better)}</p></details>`:''}<h2>What you said</h2><p class="m">${esc(text)}</p>${f.done&&!was?`<div class="state"><b>Card finished with ${f.pct}%!</b> ${c<9?'The next card is open.':''}</div>`:''}<div class="two"><button class="s" id="ag">Try again</button><button id="nx">${last||f.n===8?'Back to card':'Next question →'}</button></div>`);
-  $('ag').onclick=()=>speak(c,q);$('nx').onclick=()=>last||f.n===8?cardPage(c):learn(c,q+1);
+function speak(c,q,msg=''){
+  if(!canRecord){frame(c,q,3,`<div class="state">This browser cannot record your voice. Open this page in <b>Google Chrome</b> or <b>Safari</b>.</div>`);return}
+  frame(c,q,3,`<p class="m">Use the new words and talk about your own life. Do not read from another app: AI answers are not accepted.</p><p>${data.cards[c].q[q].words.map(w=>`<span class="tag">${esc(w.w)}</span>`).join(' ')}</p><button class="mic" id="mic">Start</button><p class="m" id="tm" style="text-align:center">Press Start and speak</p><div id="rev" hidden><audio id="au" controls></audio></div><p class="err" id="e" role="alert">${esc(msg)}</p><div class="two" id="act" hidden><button class="s" id="ag">Record again</button><button id="sd">Send answer</button></div><p class="m" style="font-size:13px">Your voice answer is saved. Your teacher and Academic Support can listen to it.</p>`);
+  $('mic').onclick=()=>rec?finish():begin();
+  const begin=async()=>{
+    $('e').textContent='';$('mic').disabled=true;$('tm').textContent='Opening the microphone…';try{speechSynthesis.cancel()}catch{}
+    const R=rec={cancel:m=>speak(c,q,m),bits:[]};
+    try{R.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}})}
+    catch(x){if(rec!==R)return;rec=null;speak(c,q,x.name==='NotFoundError'?'No microphone was found.':x.name==='NotAllowedError'?'Allow the microphone in your browser, then press Start again.':'The microphone could not start. Close other apps that use it and try again.');return}
+    if(rec!==R){R.stream.getTracks().forEach(t=>t.stop());return}
+    const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
+    try{R.mr=new MediaRecorder(R.stream,{...(type&&{mimeType:type}),audioBitsPerSecond:24000});R.mr.ondataavailable=e=>{if(e.data.size)R.bits.push(e.data)};R.mr.onstop=()=>done(R);R.mr.start(1000)}
+    catch{stopRec();speak(c,q,'The microphone could not start. Try again.');return}
+    R.t0=Date.now();$('mic').disabled=false;$('mic').textContent='Stop';$('mic').classList.add('rec');
+    const tick=()=>{const s=Math.floor((Date.now()-R.t0)/1000);$('tm').textContent=`Recording… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>=LIMIT)finish()};tick();R.tm=setInterval(tick,500);
+  };
+  const finish=()=>{const R=rec;if(!R?.mr||R.stop)return;R.stop=true;clearInterval(R.tm);$('mic').disabled=true;$('tm').textContent='One moment…';try{R.mr.stop()}catch{}};
+  const done=async R=>{
+    R.stream.getTracks().forEach(t=>t.stop());if(R.off||rec!==R)return;clearInterval(R.tm);
+    const voice=new Blob(R.bits,{type:(R.mr.mimeType||'audio/webm').split(';')[0]});let o=null;
+    try{o=await toWav(voice)}catch{}
+    if(rec!==R)return;rec=null;
+    if(!o){speak(c,q,'The recording did not work. Please try again.');return}
+    if(o.peak<.01||o.secs<1){speak(c,q,'We could not hear you. Speak a little louder.');return}
+    $('mic').hidden=true;$('tm').textContent='Listen to your answer, then send it.';$('rev').hidden=false;$('au').src=URL.createObjectURL(voice);$('act').hidden=false;$('ag').onclick=()=>speak(c,q);$('sd').onclick=()=>send(c,q,voice,o.wav);
+  };
+}
+async function send(c,q,voice,wav){
+  const sd=$('sd'),ag=$('ag'),er=$('e');sd.disabled=ag.disabled=true;sd.textContent='Checking…';er.textContent='';$('tm').textContent='Checking your answer. This can take up to a minute.';
+  const f=new FormData();f.append('id',id);f.append('card',c);f.append('q',q);f.append('voice',voice,'voice');f.append('wav',wav,'answer.wav');
+  let o,err='';try{const r=await fetch(SB+'/functions/v1/speaking-grade',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY},body:f});o=await r.json().catch(()=>({}));if(!r.ok)err=o.error||'The answer checker is not available. Please tell your teacher.'}catch{err='Connection problem. Check your internet and send again.'}
+  if(!err&&o.accepted){const x=at(c,q),was=cardInfo(c).done;P[c+'.'+q]={...x,b:Math.max(x.b||0,o.total)};o.opened=!was&&cardInfo(c).done}
+  if(!sd.isConnected)return; // the student opened another page while waiting
+  if(err){er.textContent=err;$('tm').textContent='';sd.disabled=ag.disabled=false;sd.textContent='Send again';return}
+  const said=o.text?`<h2>What you said</h2><p class="m">${esc(o.text)}</p>`:'';
+  if(!o.accepted){frame(c,q,3,`<div class="state"><b>${o.reason==='short'?'Say a little more':'Answer not accepted'}</b><p>${esc(o.message)}</p></div>${said}<button class="wide" id="nx">Try again</button>`);$('nx').onclick=()=>speak(c,q);return}
+  const info=cardInfo(c),back=q===7||info.n===8;
+  frame(c,q,3,`<div class="score">${o.total}/${MAX}</div><div class="sc"><div><b>${o.task}/10</b>Task</div><div><b>${o.grammar}/10</b>Grammar</div><div><b>${o.lexical}/5</b>Vocabulary</div></div><p>${esc(o.feedback)}</p>${o.mistakes.length?`<h2>Fix these</h2>${o.mistakes.map(m=>`<p><s>${esc(m.said)}</s> → <b>${esc(m.better)}</b></p>`).join('')}`:''}${o.better?`<details><summary>Your answer, corrected</summary><p>${esc(o.better)}</p></details>`:''}${said}${o.opened?`<div class="state"><b>Card finished with ${info.pct}%!</b> ${c<9?'The next card is open.':''}</div>`:''}<div class="two"><button class="s" id="ag">Try again</button><button id="nx">${back?'Back to card':'Next question →'}</button></div>`);
+  $('ag').onclick=()=>speak(c,q);$('nx').onclick=()=>back?cardPage(c):learn(c,q+1);
 }
 start();
