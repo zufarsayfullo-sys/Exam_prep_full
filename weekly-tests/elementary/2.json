@@ -1,0 +1,238 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Penguin",
+   "ru": "Пингвин",
+   "uz": "Pingvin"
+  },
+  {
+   "en": "Idea",
+   "ru": "Идея",
+   "uz": "G'oya"
+  },
+  {
+   "en": "Scientist",
+   "ru": "Учёный",
+   "uz": "Olim"
+  },
+  {
+   "en": "Professor",
+   "ru": "Профессор",
+   "uz": "Professor"
+  },
+  {
+   "en": "Breakfast",
+   "ru": "Завтрак",
+   "uz": "Nonushta"
+  },
+  {
+   "en": "Shower",
+   "ru": "Душ",
+   "uz": "Dush"
+  },
+  {
+   "en": "Hungry",
+   "ru": "Голодный",
+   "uz": "Och"
+  },
+  {
+   "en": "Discount",
+   "ru": "Скидка",
+   "uz": "Chegirma"
+  },
+  {
+   "en": "Think about",
+   "ru": "Думать о",
+   "uz": "Haqida o'ylamoq"
+  },
+  {
+   "en": "Agree",
+   "ru": "Соглашаться",
+   "uz": "Rozi bo'lmoq (Fikrga qo'shilmoq)"
+  },
+  {
+   "en": "Wall",
+   "ru": "Стена",
+   "uz": "Devor"
+  },
+  {
+   "en": "Noisy",
+   "ru": "Шумный",
+   "uz": "Shovqinli"
+  },
+  {
+   "en": "Toast",
+   "ru": "Тост (Поджаренный хлеб)",
+   "uz": "Qizdirilgan non"
+  },
+  {
+   "en": "Canteen",
+   "ru": "Столовая",
+   "uz": "Oshxona"
+  },
+  {
+   "en": "Sickness",
+   "ru": "Болезнь",
+   "uz": "Kasallik"
+  },
+  {
+   "en": "Journey",
+   "ru": "Путешествие (Поездка)",
+   "uz": "Sayohat"
+  },
+  {
+   "en": "Reply",
+   "ru": "Ответ",
+   "uz": "Javob"
+  },
+  {
+   "en": "Have dinner",
+   "ru": "Ужинать",
+   "uz": "Kechki ovqatni yemoq"
+  },
+  {
+   "en": "Outside",
+   "ru": "Снаружи (На улице)",
+   "uz": "Tashqariga"
+  },
+  {
+   "en": "Dangerous",
+   "ru": "Опасный",
+   "uz": "Xavfli"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Complete the sentences with the correct form of the verb in brackets.",
+   "example": {
+    "prompt": "She ___ many cakes. (cook)",
+    "answer": "She cooks many cakes."
+   },
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "Our friend ___ lots of photos. (take)",
+     "answers": [
+      [
+       "takes"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "He ___ in the evening. (relax)",
+     "answers": [
+      [
+       "relaxes"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "He ___ films at weekends. (watch)",
+     "answers": [
+      [
+       "watches"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Choose the correct option.",
+   "questions": [
+    {
+     "type": "choose",
+     "prompt": "We ___ fresh fruits.",
+     "options": [
+      "don't always eat",
+      "are always eat",
+      "eat always"
+     ],
+     "answer": "don't always eat"
+    },
+    {
+     "type": "choose",
+     "prompt": "You ___ to work at night.",
+     "options": [
+      "never go",
+      "don't never go",
+      "are never go"
+     ],
+     "answer": "never go"
+    },
+    {
+     "type": "choose",
+     "prompt": "She ___ get up late.",
+     "options": [
+      "is always",
+      "doesn't always",
+      "don't always"
+     ],
+     "answer": "doesn't always"
+    }
+   ]
+  },
+  {
+   "instruction": "Put the words in the correct order to make a sentence.",
+   "questions": [
+    {
+     "type": "order",
+     "prompt": "Make a sentence.",
+     "words": [
+      "enough",
+      "We",
+      "never",
+      "have",
+      "sleep"
+     ],
+     "answer": "We never have enough sleep."
+    },
+    {
+     "type": "order",
+     "prompt": "Make a sentence.",
+     "words": [
+      "island",
+      "on",
+      "It",
+      "rains",
+      "hardly ever",
+      "the"
+     ],
+     "answer": "It hardly ever rains on the island.",
+     "alternatives": [
+      "On the island it hardly ever rains."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Change the sentences to make them negative.",
+   "example": {
+    "prompt": "I need perfect eyesight.",
+    "answer": "You don't need perfect eyesight."
+   },
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "I work hard.\nHe ___.",
+     "answers": [
+      [
+       "doesn't work hard"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "She agrees with me.\nYou ___.",
+     "answers": [
+      [
+       "don't agree with me"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
