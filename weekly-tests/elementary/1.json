@@ -1,0 +1,222 @@
+{
+ "title": "Short Unit Test",
+ "words": [
+  {
+   "en": "Daughter",
+   "ru": "Дочь",
+   "uz": "Qiz (farzand)"
+  },
+  {
+   "en": "Stepfather",
+   "ru": "Отчим",
+   "uz": "O'gay ota"
+  },
+  {
+   "en": "Neighbour",
+   "ru": "Сосед",
+   "uz": "Qo'shni"
+  },
+  {
+   "en": "Niece",
+   "ru": "Племянница",
+   "uz": "Jiyan (qiz bola)"
+  },
+  {
+   "en": "Grandmother",
+   "ru": "Бабушка",
+   "uz": "Buvi"
+  },
+  {
+   "en": "Husband",
+   "ru": "Муж",
+   "uz": "Er"
+  },
+  {
+   "en": "Wife",
+   "ru": "Жена",
+   "uz": "Xotin"
+  },
+  {
+   "en": "Married",
+   "ru": "Замужем",
+   "uz": "Turmush qurgan"
+  },
+  {
+   "en": "Introduce",
+   "ru": "Представить",
+   "uz": "Tanishtirmoq"
+  },
+  {
+   "en": "Spicy",
+   "ru": "Острый",
+   "uz": "Achchiq"
+  },
+  {
+   "en": "French",
+   "ru": "Француз, Француженка",
+   "uz": "Fransuz"
+  },
+  {
+   "en": "Typical",
+   "ru": "Обычный",
+   "uz": "Odatiy"
+  },
+  {
+   "en": "Communicate",
+   "ru": "Общаться",
+   "uz": "Muloqot qilmoq"
+  },
+  {
+   "en": "Genetic",
+   "ru": "Наследственный",
+   "uz": "Irsiy"
+  },
+  {
+   "en": "Mexican",
+   "ru": "Мексиканец",
+   "uz": "Meksikalik"
+  },
+  {
+   "en": "Car mechanic",
+   "ru": "Автомеханик",
+   "uz": "Avtomexanik"
+  },
+  {
+   "en": "Greek",
+   "ru": "Грек",
+   "uz": "Grek (Yunon)"
+  },
+  {
+   "en": "Japanese",
+   "ru": "Японец, Японка",
+   "uz": "Yapon"
+  },
+  {
+   "en": "Chinese",
+   "ru": "Китаец, Китаянка",
+   "uz": "Xitoylik"
+  },
+  {
+   "en": "Unemployed",
+   "ru": "Безработный",
+   "uz": "Ishsiz"
+  }
+ ],
+ "grammar": [
+  {
+   "instruction": "Complete the sentences with a possessive determiner (my, his, her ...).",
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "My brother has a daughter. ___ name is Brigitte.",
+     "answers": [
+      [
+       "Her"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "I have two nephews. ___ names are Tim and Ned.",
+     "answers": [
+      [
+       "Their"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "Dubai is famous for ___ tall buildings.",
+     "answers": [
+      [
+       "its"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "My teacher (a man) is from New Zealand and ___ wife is from Tasmania.",
+     "answers": [
+      [
+       "his"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Choose the correct option.",
+   "questions": [
+    {
+     "type": "choose",
+     "prompt": "The ___ car is very nice.",
+     "options": [
+      "mechanic's",
+      "mechanics'",
+      "mechanics"
+     ],
+     "answer": "mechanic's"
+    },
+    {
+     "type": "choose",
+     "prompt": "This is my ___ house.",
+     "options": [
+      "aunts' and uncle",
+      "aunt's and uncle's",
+      "aunt and uncle's"
+     ],
+     "answer": "aunt and uncle's"
+    },
+    {
+     "type": "choose",
+     "prompt": "___ my daughter's teacher.",
+     "options": [
+      "Hers",
+      "Her",
+      "She is"
+     ],
+     "answer": "She is"
+    }
+   ]
+  },
+  {
+   "instruction": "Write short answers for the given questions.",
+   "example": {
+    "prompt": "Is she a good person? (-)",
+    "answer": "No, she isn't."
+   },
+   "questions": [
+    {
+     "type": "gaps",
+     "prompt": "Is he a student?\n___ (+)",
+     "answers": [
+      [
+       "Yes, he is"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "Are you from Malaysia?\n___ (-)",
+     "answers": [
+      [
+       "No, I'm not",
+       "No, I am not"
+      ]
+     ]
+    },
+    {
+     "type": "gaps",
+     "prompt": "Am I in the right room?\n___ (-)",
+     "answers": [
+      [
+       "No, you aren't",
+       "No, you're not",
+       "No, you are not"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
